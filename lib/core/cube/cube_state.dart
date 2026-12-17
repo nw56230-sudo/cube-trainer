@@ -30,6 +30,19 @@ class CubeState {
     return CubeState._(s);
   }
 
+  /// The cube that [alg] solves, held so that every centre is home.
+  ///
+  /// An alg that starts with a rotation (`y ...`, `x ...`) still gives the
+  /// case exactly where a solver would see it before picking up the cube.
+  factory CubeState.solvedBy(Algorithm alg) {
+    final c = CubeState.solved().apply(alg.inverse);
+    final home = Uint8List(6);
+    for (final f in Face.values) {
+      home[c._s[f.centre]] = f.index;
+    }
+    return CubeState._(Uint8List.fromList([for (final s in c._s) home[s]]));
+  }
+
   final Uint8List _s;
 
   /// Colour (as a [Face] index) of sticker [i].
@@ -108,6 +121,19 @@ class CubeState {
       }
     }
     return true;
+  }
+
+  /// The F2L slots (`FR`, `FL`, `BL`, `BR`) whose corner or edge is wrong.
+  Set<String> get unsolvedSlots {
+    final n = normalized;
+    return {
+      for (final s in stickerSpots)
+        if (s.position.$1 != 0 &&
+            s.position.$2 < 1 &&
+            s.position.$3 != 0 &&
+            n._s[s.index] != s.face.index)
+          '${s.position.$3 > 0 ? 'F' : 'B'}${s.position.$1 > 0 ? 'R' : 'L'}',
+    };
   }
 
   /// The D cross: four D edges placed and matching their centres.

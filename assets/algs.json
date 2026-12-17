@@ -1,0 +1,1697 @@
+{
+  "sources": {
+    "jperm-pll": {"site": "J Perm", "title": "PLL Algorithms", "url": "https://jperm.net/algs/pll"},
+    "jperm-oll": {"site": "J Perm", "title": "OLL Algorithms", "url": "https://jperm.net/algs/oll"},
+    "jperm-f2l": {"site": "J Perm", "title": "Best F2L Algorithms (PDF)", "url": "https://drive.google.com/file/d/1nzAXYUWZJ6H2wIOXaHdWXep3W57tArbR/view", "linkedFrom": "https://jperm.net/3x3/cfop/f2l"},
+    "jperm-oh-pll": {"site": "J Perm", "title": "One-Handed PLL", "url": "https://jperm.net/algs/oh/pll"},
+    "jperm-oh-oll": {"site": "J Perm", "title": "One-Handed OLL", "url": "https://jperm.net/algs/oh/oll"},
+    "cubeskills-pll": {"site": "CubeSkills", "title": "PLL Algorithms (PDF)", "url": "https://www.cubeskills.com/uploads/pdf/tutorials/pll-algorithms.pdf"},
+    "cubeskills-oll": {"site": "CubeSkills", "title": "OLL Algorithms (PDF)", "url": "https://www.cubeskills.com/uploads/pdf/tutorials/oll-algorithms.pdf"},
+    "cubeskills-f2l": {"site": "CubeSkills", "title": "F2L Algorithms (PDF)", "url": "https://www.cubeskills.com/uploads/pdf/tutorials/f2l.pdf"},
+    "cubeskills-oh-oll": {"site": "CubeSkills", "title": "One-Handed OLL Algorithms (PDF)", "url": "https://www.cubeskills.com/uploads/pdf/tutorials/onehanded-oll-algorithms.pdf"}
+  },
+  "patternsFrom": {"pll": "cubeskills-pll", "oll": "cubeskills-oll", "f2l": "cubeskills-f2l"},
+  "cases": [
+    {
+      "id": "pll-ua",
+      "set": "pll",
+      "name": "Ua",
+      "group": "Edges Only",
+      "pattern": "UR>UL>UF",
+      "algs": [
+        {"text": "M2 U M U2 M' U M2", "source": "jperm-pll"},
+        {"text": "(R U' R U) R U (R U' R' U') R2", "source": "cubeskills-pll"},
+        {"text": "y2 (R U R' U) (R' U' R2 U') R' U R' U R [U2]", "source": "cubeskills-pll"}
+      ]
+    },
+    {
+      "id": "pll-ub",
+      "set": "pll",
+      "name": "Ub",
+      "group": "Edges Only",
+      "pattern": "UR>UF>UL",
+      "algs": [
+        {"text": "M2 U' M U2 M' U' M2", "source": "jperm-pll"},
+        {"text": "R2 U (R U R' U') R' U' (R' U R')", "source": "cubeskills-pll"},
+        {"text": "y2 (R' U R' U') R' U' (R' U R U) R2'", "source": "cubeskills-pll"}
+      ]
+    },
+    {
+      "id": "pll-aa",
+      "set": "pll",
+      "name": "Aa",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFR>UBL>UBR",
+      "algs": [
+        {"text": "x L2 D2 L' U' L D2 L' U L'", "source": "jperm-pll"},
+        {"text": "x (R' U R') D2 (R U' R') D2 R2 x'", "source": "cubeskills-pll"},
+        {"text": "y' x' L' U L' D2 L U' L' D2 L2", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-ab",
+      "set": "pll",
+      "name": "Ab",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFR>UBR>UBL",
+      "algs": [
+        {"text": "x' L2 D2 L U L' D2 L U' L", "source": "jperm-pll"},
+        {"text": "x R2' D2 (R U R') D2 (R U' R) x'", "source": "cubeskills-pll"},
+        {"text": "y x L U' L D2 L' U L D2 L2", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-h",
+      "set": "pll",
+      "name": "H",
+      "group": "Edges Only",
+      "pattern": "UR<>UL UF<>UB",
+      "algs": [
+        {"text": "M2 U M2 U2 M2 U M2", "source": "jperm-pll"},
+        {"text": "M2 U' M2 U2 M2 U' M2", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-z",
+      "set": "pll",
+      "name": "Z",
+      "group": "Edges Only",
+      "pattern": "UR<>UF UL<>UB",
+      "algs": [
+        {"text": "M' U M2 U M2 U M' U2 M2", "source": "jperm-pll"},
+        {"text": "(M2' U M2' U) (M' U2) (M2' U2 M') [U2]", "source": "cubeskills-pll"},
+        {"text": "y M' U' M2 U' M2 U' M' U2 M2", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-t",
+      "set": "pll",
+      "name": "T",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFR<>UBR UR<>UL",
+      "algs": [
+        {"text": "R U R' U' R' F R2 U' R' U' (R U R') F'", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-ja",
+      "set": "pll",
+      "name": "Ja",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UBL<>UBR UL<>UB",
+      "algs": [
+        {"text": "x R2 F R F' R U2 r' U r U2", "source": "jperm-pll"},
+        {"text": "(R' U L' U2) (R U' R' U2 R) L [U']", "source": "cubeskills-pll"},
+        {"text": "y2 L' U' L F L' U' L U L F' L2 U L", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-jb",
+      "set": "pll",
+      "name": "Jb",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFR<>UBR UR<>UF",
+      "algs": [
+        {"text": "R U R' F' R U R' U' R' F R2 U' R'", "source": "jperm-pll"},
+        {"text": "R U2 R' U' R U2 L' U R' U' r", "source": "jperm-oh-pll"}
+      ]
+    },
+    {
+      "id": "pll-e",
+      "set": "pll",
+      "name": "E",
+      "group": "Diagonal Corner Swap",
+      "pattern": "UFR<>UBR UFL<>UBL",
+      "algs": [
+        {"text": "x' L' U L D' L' U' L D L' U' L D' L' U L D", "source": "jperm-pll"},
+        {"text": "x' (R U' R' D) (R U R' D') (R U R' D) (R U' R' D') x", "source": "cubeskills-pll"}
+      ]
+    },
+    {
+      "id": "pll-f",
+      "set": "pll",
+      "name": "F",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFR<>UBR UF<>UB",
+      "algs": [
+        {"text": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", "source": "jperm-pll"},
+        {"text": "y (R' U2 R' U') y (R' F' R2 U') (R' U R' F) R U' F", "source": "cubeskills-pll"}
+      ]
+    },
+    {
+      "id": "pll-ra",
+      "set": "pll",
+      "name": "Ra",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFR<>UBR UL<>UB",
+      "algs": [
+        {"text": "R U' R' U' R U R D R' U' R D' R' U2 R'", "source": "jperm-pll"},
+        {"text": "R U R' F' R U2 R' U2 R' F R U R U2 R'", "source": "jperm-pll"},
+        {"text": "y' (L U2 L' U2) L F' (L' U' L U) L F L2' [U]", "source": "cubeskills-pll"}
+      ]
+    },
+    {
+      "id": "pll-rb",
+      "set": "pll",
+      "name": "Rb",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UBL<>UBR UR<>UF",
+      "algs": [
+        {"text": "R2 F R U R U' R' F' R U2 R' U2 R", "source": "jperm-pll"},
+        {"text": "(R' U2 R U2') R' F (R U R' U') R' F' R2 [U']", "source": "cubeskills-pll"},
+        {"text": "(R' U2 R' D') (R U' R' D) (R U R U') (R' U' R) [U']", "source": "cubeskills-pll"}
+      ]
+    },
+    {
+      "id": "pll-y",
+      "set": "pll",
+      "name": "Y",
+      "group": "Diagonal Corner Swap",
+      "pattern": "UFR<>UBL UL<>UB",
+      "algs": [
+        {"text": "F R U' R' U' R U R' F' R U R' U' R' F R F'", "source": "jperm-pll"},
+        {"text": "F R' F R2 U' R' U' R U R' F' R U R' U' F'", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-v",
+      "set": "pll",
+      "name": "V",
+      "group": "Diagonal Corner Swap",
+      "pattern": "UFR<>UBL UR<>UB",
+      "algs": [
+        {"text": "R' U R' U' y R' F' R2 U' R' U R' F R F", "source": "jperm-pll"},
+        {"text": "R' U R' U' R D' R' D R' U D' R2 U' R2 D R2", "source": "jperm-pll"},
+        {"text": "z D' R2 D R2 U R' D' R U' R U R' D R U' z'", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-na",
+      "set": "pll",
+      "name": "Na",
+      "group": "Diagonal Corner Swap",
+      "pattern": "UFL<>UBR UR<>UL",
+      "algs": [
+        {"text": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", "source": "jperm-pll"},
+        {"text": "z U R' D R2 U' R D' U R' D R2 U' R D'", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-nb",
+      "set": "pll",
+      "name": "Nb",
+      "group": "Diagonal Corner Swap",
+      "pattern": "UFL<>UBR UF<>UB",
+      "algs": [
+        {"text": "R' (U R U' R') F' U' F R U R' F R' F' R U' R", "source": "jperm-pll"},
+        {"text": "z D' R U' R2 D R' U D' R U' R2 D R' U", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-ga",
+      "set": "pll",
+      "name": "Ga",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFL>UBL>UBR UR>UB>UL",
+      "algs": [
+        {"text": "R2 U R' U R' U' R U' R2 (U' D) R' U R D'", "source": "jperm-pll"},
+        {"text": "R2 u R' U R' U' R u' R2 y' R' U R", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-gb",
+      "set": "pll",
+      "name": "Gb",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFL>UBR>UBL UR>UL>UB",
+      "algs": [
+        {"text": "R' U' R (U D') R2 U R' U R U' R U' R2 D", "source": "jperm-pll"},
+        {"text": "(F' U' F) (R2 u R' U) (R U' R u') R2'", "source": "cubeskills-pll"},
+        {"text": "y' R' U' y F (R2 u R' U) (R U' R u') R2'", "source": "cubeskills-pll"}
+      ]
+    },
+    {
+      "id": "pll-gc",
+      "set": "pll",
+      "name": "Gc",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFL>UBL>UBR UR>UB>UF",
+      "algs": [
+        {"text": "R2 U' R U' R U R' U R2 (U D') R U' R' D", "source": "jperm-pll"},
+        {"text": "y2 R2 F2 R U2 R U2 R' F R U R' U' R' F R2", "source": "jperm-pll"},
+        {"text": "R2 u' R U' R U R' u R2 y R U' R'", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "pll-gd",
+      "set": "pll",
+      "name": "Gd",
+      "group": "Adjacent Corner Swap",
+      "pattern": "UFL>UBL>UBR UF>UB>UL",
+      "algs": [
+        {"text": "R U R' (U' D) R2 U' R U' R' U R' U R2 D'", "source": "jperm-pll"},
+        {"text": "D' (R U R' U') D (R2 U' R U') (R' U R' U) R2 [U]", "source": "cubeskills-pll"},
+        {"text": "R U R' y' R2 u' R U' R' U R' u R2", "source": "jperm-pll"}
+      ]
+    },
+    {
+      "id": "oll-1",
+      "set": "oll",
+      "name": "OLL 1",
+      "group": "Dot",
+      "pattern": [
+        "..Y..",
+        "Y...Y",
+        "Y.Y.Y",
+        "Y...Y",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "R U2 R' R' F R F' U2 R' F R F'", "source": "jperm-oll"},
+        {"text": "y (R U' R2' D') (r U' r' D) (R2 U R')", "source": "cubeskills-oh-oll"},
+        {"text": "(r' U' R U' R' U2' r) U (r U2' R' U' R U' r')", "source": "cubeskills-oh-oll"}
+      ]
+    },
+    {
+      "id": "oll-2",
+      "set": "oll",
+      "name": "OLL 2",
+      "group": "Dot",
+      "pattern": [
+        "..YY.",
+        "Y....",
+        "Y.Y.Y",
+        "Y....",
+        "..YY."
+      ],
+      "algs": [
+        {"text": "r U r' U2 r U2 R' U2 R U' r'", "source": "jperm-oll"},
+        {"text": "F (R U R' U') F' f (R U R' U') f'", "source": "cubeskills-oll"},
+        {"text": "y (r U r') U2 R U2' R' U2 (r U' r')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-3",
+      "set": "oll",
+      "name": "OLL 3",
+      "group": "Dot",
+      "pattern": [
+        ".YY..",
+        "....Y",
+        "Y.Y.Y",
+        "Y..Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "r' R2 U R' U r U2 r' U M'", "source": "jperm-oll"},
+        {"text": "f (R U R' U') f' U' F (R U R' U') F'", "source": "cubeskills-oll"},
+        {"text": "y F U R U' R' F' U F R U R' U' F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-4",
+      "set": "oll",
+      "name": "OLL 4",
+      "group": "Dot",
+      "pattern": [
+        "..Y..",
+        "Y..Y.",
+        "Y.Y.Y",
+        "....Y",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "M U' r U2 r' U' R U' R' M'", "source": "jperm-oll"},
+        {"text": "f (R U R' U') f' U F (R U R' U') F'", "source": "cubeskills-oll"},
+        {"text": "y F U R U' R' F' U' F R U R' U' F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-5",
+      "set": "oll",
+      "name": "OLL 5",
+      "group": "Square Shape",
+      "pattern": [
+        ".YY..",
+        "....Y",
+        "Y.YY.",
+        "Y.YY.",
+        "....."
+      ],
+      "algs": [
+        {"text": "l' U2 L U L' U l", "source": "jperm-oll"},
+        {"text": "(r' U2' R U R' U r)", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-6",
+      "set": "oll",
+      "name": "OLL 6",
+      "group": "Square Shape",
+      "pattern": [
+        ".....",
+        "Y.YY.",
+        "Y.YY.",
+        "....Y",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "r U2 R' U' R U' r'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-7",
+      "set": "oll",
+      "name": "OLL 7",
+      "group": "Small Lightning Bolt",
+      "pattern": [
+        ".Y...",
+        "..Y.Y",
+        ".YY.Y",
+        ".Y...",
+        "..YY."
+      ],
+      "algs": [
+        {"text": "r U R' U R U2 r'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-8",
+      "set": "oll",
+      "name": "OLL 8",
+      "group": "Small Lightning Bolt",
+      "pattern": [
+        "..YY.",
+        ".Y...",
+        ".YY.Y",
+        "..Y.Y",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "l' U' L U' L' U2 l", "source": "jperm-oll"},
+        {"text": "(r' U' R U' R' U2 r)", "source": "cubeskills-oll"},
+        {"text": "R U2 R' U2 R' F R F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-9",
+      "set": "oll",
+      "name": "OLL 9",
+      "group": "Fish Shape",
+      "pattern": [
+        "...Y.",
+        "Y.Y..",
+        ".YY.Y",
+        "...Y.",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "R U R' U' R' F R2 U R' U' F'", "source": "jperm-oll"},
+        {"text": "(R' U' R) y r U' r' U r U r'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-10",
+      "set": "oll",
+      "name": "OLL 10",
+      "group": "Fish Shape",
+      "pattern": [
+        ".YY..",
+        "...Y.",
+        ".YY.Y",
+        "Y.Y..",
+        "...Y."
+      ],
+      "algs": [
+        {"text": "R U R' U R' F R F' R U2 R'", "source": "jperm-oll"},
+        {"text": "y2 r U R' U R U' R' U' r' R (U R U' R')", "source": "jperm-oll"},
+        {"text": "(R U R') y(R' F R U') (R' F' R)", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-11",
+      "set": "oll",
+      "name": "OLL 11",
+      "group": "Small Lightning Bolt",
+      "pattern": [
+        ".YY..",
+        "....Y",
+        "Y.YY.",
+        ".YY..",
+        "...Y."
+      ],
+      "algs": [
+        {"text": "r U R' U R' F R F' R U2 r'", "source": "jperm-oll"},
+        {"text": "r' (R2 U R' U R U2 R') U M'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-12",
+      "set": "oll",
+      "name": "OLL 12",
+      "group": "Small Lightning Bolt",
+      "pattern": [
+        "...Y.",
+        ".YY..",
+        "Y.YY.",
+        "....Y",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "M' R' U' R U' R' U2 R U' R r'", "source": "jperm-oll"},
+        {"text": "y F (R U R' U') F' U F (R U R' U') F'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-13",
+      "set": "oll",
+      "name": "OLL 13",
+      "group": "Knight Move Shape",
+      "pattern": [
+        ".YY..",
+        "....Y",
+        ".YYY.",
+        ".Y...",
+        "..YY."
+      ],
+      "algs": [
+        {"text": "F U R U' R2 F' R U R U' R'", "source": "jperm-oll"},
+        {"text": "(r U' r') (U' r U r') y' (R' U R)", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-14",
+      "set": "oll",
+      "name": "OLL 14",
+      "group": "Knight Move Shape",
+      "pattern": [
+        "..YY.",
+        "Y....",
+        ".YYY.",
+        "...Y.",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "R' F R U R' F' R F U' F'", "source": "jperm-oll"},
+        {"text": "y2 (r' U r) (U r' U' r) y R U' R'", "source": "cubeskills-oh-oll"}
+      ]
+    },
+    {
+      "id": "oll-15",
+      "set": "oll",
+      "name": "OLL 15",
+      "group": "Knight Move Shape",
+      "pattern": [
+        ".YY..",
+        "....Y",
+        ".YYY.",
+        "Y..Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "l' U' l L' U' L U l' U l", "source": "jperm-oll"},
+        {"text": "(r' U' r) (R' U' R U) (r' U r)", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-16",
+      "set": "oll",
+      "name": "OLL 16",
+      "group": "Knight Move Shape",
+      "pattern": [
+        "..Y..",
+        "Y..Y.",
+        ".YYY.",
+        "....Y",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "r U r' R U R' U' r U' r'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-17",
+      "set": "oll",
+      "name": "OLL 17",
+      "group": "Dot",
+      "pattern": [
+        "..YY.",
+        ".Y...",
+        "Y.Y.Y",
+        "Y..Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "F R' F' R2 r' U R U' R' U' M'", "source": "jperm-oll"},
+        {"text": "(R U R' U) (R' F R F') U2' (R' F R F')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-18",
+      "set": "oll",
+      "name": "OLL 18",
+      "group": "Dot",
+      "pattern": [
+        "..Y..",
+        ".Y.Y.",
+        "Y.Y.Y",
+        ".....",
+        ".YYY."
+      ],
+      "algs": [
+        {"text": "r U R' U R U2 r' r' U' R U' R' U2 r", "source": "jperm-oll"},
+        {"text": "y R U2' (R2' F R F') U2' M' (U R U' r')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-19",
+      "set": "oll",
+      "name": "OLL 19",
+      "group": "Dot",
+      "pattern": [
+        "..Y..",
+        ".Y.Y.",
+        "Y.Y.Y",
+        "Y...Y",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "r' R U R U R' U' M' R' F R F'", "source": "jperm-oll"},
+        {"text": "r U2 R' U' R U' r2 U2 R U R' U r", "source": "jperm-oh-oll"},
+        {"text": "y2 r' U2 R U R' U r2 U2 R' U' R U' r'", "source": "jperm-oh-oll"}
+      ]
+    },
+    {
+      "id": "oll-20",
+      "set": "oll",
+      "name": "OLL 20",
+      "group": "Dot",
+      "pattern": [
+        "..Y..",
+        ".Y.Y.",
+        "Y.Y.Y",
+        ".Y.Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "r U R' U' M2 U R U' R' U' M'", "source": "jperm-oll"},
+        {"text": "M U (R U R' U') M2' (U R U' r')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-21",
+      "set": "oll",
+      "name": "OLL 21",
+      "group": "Cross",
+      "pattern": [
+        ".Y.Y.",
+        "..Y..",
+        ".YYY.",
+        "..Y..",
+        ".Y.Y."
+      ],
+      "algs": [
+        {"text": "R U2 R' U' R U R' U' R U' R'", "source": "jperm-oll"},
+        {"text": "y R U R' U R U' R' U R U2 R'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-22",
+      "set": "oll",
+      "name": "OLL 22",
+      "group": "Cross",
+      "pattern": [
+        "...Y.",
+        "Y.Y..",
+        ".YYY.",
+        "Y.Y..",
+        "...Y."
+      ],
+      "algs": [
+        {"text": "R U2 (R2 U' R2 U' R2) U2 R", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-23",
+      "set": "oll",
+      "name": "OLL 23",
+      "group": "Cross",
+      "pattern": [
+        ".....",
+        ".YYY.",
+        ".YYY.",
+        "..Y..",
+        ".Y.Y."
+      ],
+      "algs": [
+        {"text": "R2 D' R U2 R' D R U2 R", "source": "jperm-oll"},
+        {"text": "R2 D (R' U2 R) D' (R' U2 R')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-24",
+      "set": "oll",
+      "name": "OLL 24",
+      "group": "Cross",
+      "pattern": [
+        ".Y...",
+        "..YY.",
+        ".YYY.",
+        "..YY.",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "r U R' U' r' F R F'", "source": "jperm-oll"},
+        {"text": "y R U R D R' U' R D' R2", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-25",
+      "set": "oll",
+      "name": "OLL 25",
+      "group": "Cross",
+      "pattern": [
+        ".....",
+        ".YY.Y",
+        ".YYY.",
+        "..YY.",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "F' r U R' U' r' F R", "source": "jperm-oll"},
+        {"text": "y' R' F R B' R' F' R B", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-26",
+      "set": "oll",
+      "name": "OLL 26",
+      "group": "Cross",
+      "pattern": [
+        ".....",
+        "Y.YY.",
+        ".YYY.",
+        "..Y.Y",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "(R U2 R') U' R U' R'", "source": "jperm-oll"},
+        {"text": "y' R' U' R U' R' U2 R", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-27",
+      "set": "oll",
+      "name": "OLL 27",
+      "group": "Cross",
+      "pattern": [
+        ".Y...",
+        "..Y.Y",
+        ".YYY.",
+        ".YY..",
+        "...Y."
+      ],
+      "algs": [
+        {"text": "R U R' U R U2 R'", "source": "jperm-oll"},
+        {"text": "y' R' U2 (R U R' U) R", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-28",
+      "set": "oll",
+      "name": "OLL 28",
+      "group": "Corners Oriented",
+      "pattern": [
+        ".....",
+        ".YYY.",
+        ".YY.Y",
+        ".Y.Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "r U R' U' r' R U R U' R'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-29",
+      "set": "oll",
+      "name": "OLL 29",
+      "group": "Awkward Shape",
+      "pattern": [
+        "..Y..",
+        ".Y.Y.",
+        ".YY.Y",
+        "Y.Y.Y",
+        "....."
+      ],
+      "algs": [
+        {"text": "R U R' U' R U' R' F' U' F R U R'", "source": "jperm-oll"},
+        {"text": "M U (R U R' U')(R' F R F') M'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-30",
+      "set": "oll",
+      "name": "OLL 30",
+      "group": "Awkward Shape",
+      "pattern": [
+        "...Y.",
+        ".YY..",
+        "Y.YY.",
+        ".Y...",
+        "..YY."
+      ],
+      "algs": [
+        {"text": "F R' F R2 U' R' U' R U R' F2", "source": "jperm-oll"},
+        {"text": "y' F U (R U2 R' U') (R U2 R' U') F'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-31",
+      "set": "oll",
+      "name": "OLL 31",
+      "group": "P Shape",
+      "pattern": [
+        ".Y...",
+        "..YY.",
+        "Y.YY.",
+        "...Y.",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "R' U' F U R U' R' F' R", "source": "jperm-oll"},
+        {"text": "(r U' r') y' R U (R U R' U') (R U' R')", "source": "cubeskills-oh-oll"},
+        {"text": "(r U2' R' U') (R2 U' L' U) R' U'", "source": "cubeskills-oh-oll"}
+      ]
+    },
+    {
+      "id": "oll-32",
+      "set": "oll",
+      "name": "OLL 32",
+      "group": "P Shape",
+      "pattern": [
+        ".YY..",
+        "...Y.",
+        "Y.YY.",
+        "..YY.",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "L U F' U' L' U L F L'", "source": "jperm-oll"},
+        {"text": "R U B' (U' R' U) (R B R')", "source": "cubeskills-oll"},
+        {"text": "y2 S R U R' U' R' F R f'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-33",
+      "set": "oll",
+      "name": "OLL 33",
+      "group": "T Shape",
+      "pattern": [
+        ".YY..",
+        "...Y.",
+        ".YYY.",
+        "...Y.",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "R U R' U' R' F R F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-34",
+      "set": "oll",
+      "name": "OLL 34",
+      "group": "C Shape",
+      "pattern": [
+        "..Y..",
+        "Y...Y",
+        ".YYY.",
+        ".Y.Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "R U R2 U' R' F R U R U' F'", "source": "jperm-oll"},
+        {"text": "R U R' U' B' R' F R F' B", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-35",
+      "set": "oll",
+      "name": "OLL 35",
+      "group": "Fish Shape",
+      "pattern": [
+        "..Y..",
+        ".Y..Y",
+        "Y.YY.",
+        "..YY.",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "R U2 R' R' F R F' R U2 R'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-36",
+      "set": "oll",
+      "name": "OLL 36",
+      "group": "W Shape",
+      "pattern": [
+        "..Y..",
+        ".Y..Y",
+        ".YY.Y",
+        "..YY.",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "L' U' L U' L' U L U L F' L' F", "source": "jperm-oll"},
+        {"text": "(R' U' R U') (R' U R U) l U' R' U x", "source": "cubeskills-oll"},
+        {"text": "y2 (R U R' F') (R U R' U') (R' F R U') (R' F R F')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-37",
+      "set": "oll",
+      "name": "OLL 37",
+      "group": "Fish Shape",
+      "pattern": [
+        ".....",
+        ".YY.Y",
+        ".YY.Y",
+        "...Y.",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "F R' F' R U R U' R'", "source": "jperm-oll"},
+        {"text": "F (R U' R' U') (R U R' F')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-38",
+      "set": "oll",
+      "name": "OLL 38",
+      "group": "W Shape",
+      "pattern": [
+        ".Y...",
+        "..YY.",
+        ".YY.Y",
+        ".Y..Y",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "R U R' U R U' R' U' R' F R F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-39",
+      "set": "oll",
+      "name": "OLL 39",
+      "group": "Big Lightning Bolt",
+      "pattern": [
+        ".YY..",
+        "...Y.",
+        ".YYY.",
+        ".Y..Y",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "L F' L' U' L U F U' L'", "source": "jperm-oll"},
+        {"text": "y2 R B' R' U' R U B U' R'", "source": "jperm-oll"},
+        {"text": "F (R U R' U') F' (R' U' R U' R' U2 R)", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-40",
+      "set": "oll",
+      "name": "OLL 40",
+      "group": "Big Lightning Bolt",
+      "pattern": [
+        "..YY.",
+        ".Y...",
+        ".YYY.",
+        "Y..Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "R' F R U R' U' F' U R", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-41",
+      "set": "oll",
+      "name": "OLL 41",
+      "group": "Awkward Shape",
+      "pattern": [
+        ".Y.Y.",
+        "..Y..",
+        ".YY.Y",
+        ".Y.Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "R U R' U R U2 R' F R U R' U' F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-42",
+      "set": "oll",
+      "name": "OLL 42",
+      "group": "Awkward Shape",
+      "pattern": [
+        "..Y..",
+        ".Y.Y.",
+        ".YY.Y",
+        "..Y..",
+        ".Y.Y."
+      ],
+      "algs": [
+        {"text": "R' U' R U' R' U2 R F R U R' U' F'", "source": "jperm-oll"},
+        {"text": "y (R' F R F') (R' F R F') (R U R' U') (R U R')", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-43",
+      "set": "oll",
+      "name": "OLL 43",
+      "group": "P Shape",
+      "pattern": [
+        "..Y..",
+        ".Y..Y",
+        ".YY.Y",
+        ".YY.Y",
+        "....."
+      ],
+      "algs": [
+        {"text": "F' U' L' U L F", "source": "jperm-oll"},
+        {"text": "y R' U' F' U F R", "source": "cubeskills-oll"},
+        {"text": "R' U' F R' F' R U R", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-44",
+      "set": "oll",
+      "name": "OLL 44",
+      "group": "P Shape",
+      "pattern": [
+        "..Y..",
+        "Y..Y.",
+        "Y.YY.",
+        "Y.YY.",
+        "....."
+      ],
+      "algs": [
+        {"text": "F U R U' R' F'", "source": "jperm-oll"},
+        {"text": "f (R U R' U') f'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-45",
+      "set": "oll",
+      "name": "OLL 45",
+      "group": "T Shape",
+      "pattern": [
+        "..Y..",
+        "Y..Y.",
+        ".YYY.",
+        "Y..Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "F R U R' U' F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-46",
+      "set": "oll",
+      "name": "OLL 46",
+      "group": "C Shape",
+      "pattern": [
+        ".....",
+        ".YY.Y",
+        "Y.Y.Y",
+        ".YY.Y",
+        "....."
+      ],
+      "algs": [
+        {"text": "R' U' R' F R F' U R", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-47",
+      "set": "oll",
+      "name": "OLL 47",
+      "group": "Small L Shape",
+      "pattern": [
+        ".Y...",
+        "..Y.Y",
+        "Y.YY.",
+        "....Y",
+        ".YY.."
+      ],
+      "algs": [
+        {"text": "R' U' R' F R F' R' F R F' U R", "source": "jperm-oll"},
+        {"text": "F' (L' U' L U) (L' U' L U) F", "source": "cubeskills-oll"},
+        {"text": "y' F U R U' R' F' R U R' U R U2 R'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-48",
+      "set": "oll",
+      "name": "OLL 48",
+      "group": "Small L Shape",
+      "pattern": [
+        "...Y.",
+        "Y.Y..",
+        ".YY.Y",
+        "Y....",
+        "..YY."
+      ],
+      "algs": [
+        {"text": "F R U R' U' R U R' U' F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-49",
+      "set": "oll",
+      "name": "OLL 49",
+      "group": "Small L Shape",
+      "pattern": [
+        "...Y.",
+        "Y.Y..",
+        "Y.YY.",
+        "Y....",
+        "..YY."
+      ],
+      "algs": [
+        {"text": "r U' r2 U r2 U r2 U' r", "source": "jperm-oll"},
+        {"text": "R x' U' z u2 R u2 R u2 R' u", "source": "jperm-oh-oll"}
+      ]
+    },
+    {
+      "id": "oll-50",
+      "set": "oll",
+      "name": "OLL 50",
+      "group": "Small L Shape",
+      "pattern": [
+        "..YY.",
+        "Y....",
+        "Y.YY.",
+        "Y.Y..",
+        "...Y."
+      ],
+      "algs": [
+        {"text": "r' U r2 U' r2 U' r2 U r'", "source": "jperm-oll"},
+        {"text": "y' (R U2 R' U' R U' R') F (R U R' U') F'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-51",
+      "set": "oll",
+      "name": "OLL 51",
+      "group": "I Shape",
+      "pattern": [
+        "..YY.",
+        "Y....",
+        ".YYY.",
+        "Y....",
+        "..YY."
+      ],
+      "algs": [
+        {"text": "F U R U' R' U R U' R' F'", "source": "jperm-oll"},
+        {"text": "f (R U R' U') (R U R' U') f'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-52",
+      "set": "oll",
+      "name": "OLL 52",
+      "group": "I Shape",
+      "pattern": [
+        ".Y...",
+        "..Y.Y",
+        "Y.Y.Y",
+        "..Y.Y",
+        ".Y..."
+      ],
+      "algs": [
+        {"text": "R U R' U R U' B U' B' R'", "source": "jperm-oll"},
+        {"text": "(R' U' R U' R' U) y' (R' U R) B", "source": "cubeskills-oll"},
+        {"text": "y2 R' F' U' F U' (R U R' U) R", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-53",
+      "set": "oll",
+      "name": "OLL 53",
+      "group": "Small L Shape",
+      "pattern": [
+        "..Y..",
+        "Y...Y",
+        "Y.YY.",
+        "Y.Y.Y",
+        "....."
+      ],
+      "algs": [
+        {"text": "l' U2 L U L' U' L U L' U l", "source": "jperm-oll"},
+        {"text": "(r' U' R U') (R' U R U') R' U2 r", "source": "cubeskills-oll"},
+        {"text": "y2 r' U2 (R U R' U') R U R' U r", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-54",
+      "set": "oll",
+      "name": "OLL 54",
+      "group": "Small L Shape",
+      "pattern": [
+        ".....",
+        "Y.Y.Y",
+        "Y.YY.",
+        "Y...Y",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "(r U2 R' U') R U R' U' R U' r'", "source": "jperm-oll"},
+        {"text": "(r U R' U) (R U' R' U) R U2' r'", "source": "cubeskills-oll"}
+      ]
+    },
+    {
+      "id": "oll-55",
+      "set": "oll",
+      "name": "OLL 55",
+      "group": "I Shape",
+      "pattern": [
+        ".....",
+        "Y.Y.Y",
+        "Y.Y.Y",
+        "Y.Y.Y",
+        "....."
+      ],
+      "algs": [
+        {"text": "R' F R U R U' R2 F' R2 U' R' U R U R'", "source": "jperm-oll"},
+        {"text": "y R U2 R2 U' R U' R' U2 F R F'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-56",
+      "set": "oll",
+      "name": "OLL 56",
+      "group": "I Shape",
+      "pattern": [
+        "..Y..",
+        "Y...Y",
+        ".YYY.",
+        "Y...Y",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "(r' U' r) U' R' U R U' R' U R r' U r", "source": "jperm-oll"},
+        {"text": "(r U r') U R U' R' U R U' R' (r U' r')", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "oll-57",
+      "set": "oll",
+      "name": "OLL 57",
+      "group": "Corners Oriented",
+      "pattern": [
+        "..Y..",
+        ".Y.Y.",
+        ".YYY.",
+        ".Y.Y.",
+        "..Y.."
+      ],
+      "algs": [
+        {"text": "R U R' U' M' U R U' r'", "source": "jperm-oll"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-1",
+      "set": "f2l",
+      "name": "White up 1",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UL", "frontFaces": "U"},
+      "algs": [
+        {"text": "U2 (R U R') U (R U' R')", "source": "jperm-f2l"},
+        {"text": "y F R U2 R' F'", "source": "jperm-f2l"},
+        {"text": "(R U' R') U2 (R U R')", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-2",
+      "set": "f2l",
+      "name": "White up 2",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UB", "frontFaces": "B"},
+      "algs": [
+        {"text": "y U2 (L' U' L) U' (L' U L)", "source": "jperm-f2l"},
+        {"text": "y' U2 (R' U' R) U' (R' U R)", "source": "cubeskills-f2l"},
+        {"text": "F' L' U2 L F", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-3",
+      "set": "f2l",
+      "name": "White up 3",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UB", "frontFaces": "U"},
+      "algs": [
+        {"text": "U (R U2 R') U (R U' R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-4",
+      "set": "f2l",
+      "name": "White up 4",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UL", "frontFaces": "L"},
+      "algs": [
+        {"text": "y U' (L' U2 L) U' (L' U L)", "source": "jperm-f2l"},
+        {"text": "y' U' (R' U2 R) U' (R' U R)", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-5",
+      "set": "f2l",
+      "name": "White up 5",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UF", "frontFaces": "U"},
+      "algs": [
+        {"text": "U (R U' R') U' (R U' R' U R U' R')", "source": "jperm-f2l"},
+        {"text": "U (F R' F' R) U (R U R')", "source": "jperm-f2l"},
+        {"text": "(R U R' U2') (R U R' U') (R U R')", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-6",
+      "set": "f2l",
+      "name": "White up 6",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UR", "frontFaces": "R"},
+      "algs": [
+        {"text": "y U' (L' U L) U (L' U L U' L' U L)", "source": "jperm-f2l"},
+        {"text": "y' U' (R' U R U) (R' U R U') (R' U R)", "source": "cubeskills-f2l"},
+        {"text": "y U' (F' L F L') U' (L' U' L)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-7",
+      "set": "f2l",
+      "name": "White up 7",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UR", "frontFaces": "U"},
+      "algs": [
+        {"text": "(R U2 R') U' (R U R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-white-up-8",
+      "set": "f2l",
+      "name": "White up 8",
+      "group": "White up",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "UF", "frontFaces": "F"},
+      "algs": [
+        {"text": "y (L' U2 L) U (L' U' L)", "source": "jperm-f2l"},
+        {"text": "y' (R' U2 R) U (R' U' R)", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-1",
+      "set": "f2l",
+      "name": "Top colours differ 1",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UB", "frontFaces": "U"},
+      "algs": [
+        {"text": "(R U R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-2",
+      "set": "f2l",
+      "name": "Top colours differ 2",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UL", "frontFaces": "L"},
+      "algs": [
+        {"text": "y (L' U' L)", "source": "jperm-f2l"},
+        {"text": "y' (R' U' R)", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-3",
+      "set": "f2l",
+      "name": "Top colours differ 3",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UL", "frontFaces": "U"},
+      "algs": [
+        {"text": "U' (R U R') U (R U R')", "source": "jperm-f2l"},
+        {"text": "U2 (R U' R') U' (R U R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-4",
+      "set": "f2l",
+      "name": "Top colours differ 4",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UB", "frontFaces": "B"},
+      "algs": [
+        {"text": "y U (L' U' L) U' (L' U' L)", "source": "jperm-f2l"},
+        {"text": "U' (R U' R' U) y' (R' U' R)", "source": "cubeskills-f2l"},
+        {"text": "y U2 (L' U L) U (L' U' L)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-5",
+      "set": "f2l",
+      "name": "Top colours differ 5",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UF", "frontFaces": "U"},
+      "algs": [
+        {"text": "R' U2 R2 U R2' U R", "source": "jperm-f2l"},
+        {"text": "(R U' R') U (R U' R') U2 (R U' R')", "source": "jperm-f2l"},
+        {"text": "y' U (R' U2 R) U' y (R U R')", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-6",
+      "set": "f2l",
+      "name": "Top colours differ 6",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UR", "frontFaces": "R"},
+      "algs": [
+        {"text": "y L U2 L2' U' L2 U' L'", "source": "jperm-f2l"},
+        {"text": "U' (R U2' R' U) y' (R' U' R)", "source": "cubeskills-f2l"},
+        {"text": "y (L' U L) U' (L' U L) U2 (L' U L)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-7",
+      "set": "f2l",
+      "name": "Top colours differ 7",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UR", "frontFaces": "U"},
+      "algs": [
+        {"text": "U' (R U' R') U (R U R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-differ-8",
+      "set": "f2l",
+      "name": "Top colours differ 8",
+      "group": "Top colours differ",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UF", "frontFaces": "F"},
+      "algs": [
+        {"text": "y U (L' U L) U' (L' U' L)", "source": "jperm-f2l"},
+        {"text": "y' U (R' U R U') (R' U' R)", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-1",
+      "set": "f2l",
+      "name": "Top colours match 1",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UF", "frontFaces": "F"},
+      "algs": [
+        {"text": "y U' (L' U L)", "source": "jperm-f2l"},
+        {"text": "y' U' (R' U R)", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-2",
+      "set": "f2l",
+      "name": "Top colours match 2",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UR", "frontFaces": "U"},
+      "algs": [
+        {"text": "U (R U' R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-3",
+      "set": "f2l",
+      "name": "Top colours match 3",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UB", "frontFaces": "B"},
+      "algs": [
+        {"text": "y U (L' U2 L) U2 (L' U L)", "source": "jperm-f2l"},
+        {"text": "y' U (R' U2 R) U2' (R' U R)", "source": "cubeskills-f2l"},
+        {"text": "r' U2 R2 U R2' U r", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-4",
+      "set": "f2l",
+      "name": "Top colours match 4",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UL", "frontFaces": "U"},
+      "algs": [
+        {"text": "U' (R U2 R') U2 (R U' R')", "source": "jperm-f2l"},
+        {"text": "y l U2 L2' U' L2 U' l'", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-5",
+      "set": "f2l",
+      "name": "Top colours match 5",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UB", "frontFaces": "U"},
+      "algs": [
+        {"text": "U' (R U R') U2 (R U' R')", "source": "jperm-f2l"},
+        {"text": "y U l' U L U' L' U' l", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-6",
+      "set": "f2l",
+      "name": "Top colours match 6",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UL", "frontFaces": "L"},
+      "algs": [
+        {"text": "y U (L' U' L) U2 (L' U L)", "source": "jperm-f2l"},
+        {"text": "y' (U R' U' R) U2' (R' U R)", "source": "cubeskills-f2l"},
+        {"text": "U' r U' R' U R U r'", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-7",
+      "set": "f2l",
+      "name": "Top colours match 7",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "UF", "frontFaces": "U"},
+      "algs": [
+        {"text": "M U (L F' L') U' M'", "source": "jperm-f2l"},
+        {"text": "y' (R' U R) U2' y (R U R')", "source": "cubeskills-f2l"},
+        {"text": "y (L' U L) y' U2 (R U R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-top-colours-match-8",
+      "set": "f2l",
+      "name": "Top colours match 8",
+      "group": "Top colours match",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "UR", "frontFaces": "R"},
+      "algs": [
+        {"text": "y M U' (R' F R) U M'", "source": "jperm-f2l"},
+        {"text": "(R U' R' U2) y' (R' U' R)", "source": "cubeskills-f2l"},
+        {"text": "U F (R U R' U') F' (U R U' R')", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-edge-in-slot-1",
+      "set": "f2l",
+      "name": "Edge in slot 1",
+      "group": "Edge in slot",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "FR", "frontFaces": "F"},
+      "algs": [
+        {"text": "U (R U R') U2 (R U R')", "source": "jperm-f2l"},
+        {"text": "U' (R U2 R') U (R U R')", "source": "jperm-f2l"},
+        {"text": "y U (L' U L) U2 (L' U L)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-edge-in-slot-2",
+      "set": "f2l",
+      "name": "Edge in slot 2",
+      "group": "Edge in slot",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "FR", "frontFaces": "F"},
+      "algs": [
+        {"text": "y U' (L' U' L) U2 (L' U' L)", "source": "jperm-f2l"},
+        {"text": "(U' R U' R') U2 (R U' R')", "source": "cubeskills-f2l"},
+        {"text": "y U (L' U2 L) U' (L' U' L)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-edge-in-slot-3",
+      "set": "f2l",
+      "name": "Edge in slot 3",
+      "group": "Edge in slot",
+      "pattern": {"corner": "UFR", "whiteFaces": "R", "edge": "FR", "frontFaces": "R"},
+      "algs": [
+        {"text": "U (F' U' F) U' (R U R')", "source": "jperm-f2l"},
+        {"text": "y U2 (L' U' L) (F' L F L')", "source": "jperm-f2l"},
+        {"text": "y U' M' (U' L' U l) (L' U L)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-edge-in-slot-4",
+      "set": "f2l",
+      "name": "Edge in slot 4",
+      "group": "Edge in slot",
+      "pattern": {"corner": "UFR", "whiteFaces": "F", "edge": "FR", "frontFaces": "R"},
+      "algs": [
+        {"text": "y U' (F U F') U (L' U' L)", "source": "jperm-f2l"},
+        {"text": "(U' R U R') U y' (R' U' R)", "source": "cubeskills-f2l"},
+        {"text": "U2 (R U R') (F R' F' R)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-edge-in-slot-5",
+      "set": "f2l",
+      "name": "Edge in slot 5",
+      "group": "Edge in slot",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "FR", "frontFaces": "F"},
+      "algs": [
+        {"text": "(U R U' R')3", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-edge-in-slot-6",
+      "set": "f2l",
+      "name": "Edge in slot 6",
+      "group": "Edge in slot",
+      "pattern": {"corner": "UFR", "whiteFaces": "U", "edge": "FR", "frontFaces": "R"},
+      "algs": [
+        {"text": "U' (R' F R F') (R U' R')", "source": "jperm-f2l"},
+        {"text": "(R U' R' U) y' (R' U R)", "source": "cubeskills-f2l"},
+        {"text": "(R U' R') (F' U2 F)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-corner-in-slot-1",
+      "set": "f2l",
+      "name": "Corner in slot 1",
+      "group": "Corner in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "R", "edge": "UR", "frontFaces": "U"},
+      "algs": [
+        {"text": "(R U R') U' (R U R')", "source": "jperm-f2l"},
+        {"text": "y M' (U' L' U L) (U' L' U l)", "source": "jperm-f2l"},
+        {"text": "y (L F' L' F)2", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-corner-in-slot-2",
+      "set": "f2l",
+      "name": "Corner in slot 2",
+      "group": "Corner in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "F", "edge": "UF", "frontFaces": "F"},
+      "algs": [
+        {"text": "y (L' U' L) U (L' U' L)", "source": "jperm-f2l"},
+        {"text": "y' (R' U' R U) (R' U' R)", "source": "cubeskills-f2l"},
+        {"text": "M' (U R U' R') (U R U' r')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-corner-in-slot-3",
+      "set": "f2l",
+      "name": "Corner in slot 3",
+      "group": "Corner in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "F", "edge": "UR", "frontFaces": "U"},
+      "algs": [
+        {"text": "(R U' R') U (R U' R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-corner-in-slot-4",
+      "set": "f2l",
+      "name": "Corner in slot 4",
+      "group": "Corner in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "R", "edge": "UF", "frontFaces": "F"},
+      "algs": [
+        {"text": "y (L' U L) U' (L' U L)", "source": "jperm-f2l"},
+        {"text": "y' (R' U R U') (R' U R)", "source": "cubeskills-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-corner-in-slot-5",
+      "set": "f2l",
+      "name": "Corner in slot 5",
+      "group": "Corner in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "D", "edge": "UR", "frontFaces": "U"},
+      "algs": [
+        {"text": "U' (R' F R F') (R U R')", "source": "jperm-f2l"},
+        {"text": "U' F' (R U R' U') R' F R", "source": "cubeskills-f2l"},
+        {"text": "(R' F' R) (U R U' R') F", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-corner-in-slot-6",
+      "set": "f2l",
+      "name": "Corner in slot 6",
+      "group": "Corner in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "D", "edge": "UF", "frontFaces": "F"},
+      "algs": [
+        {"text": "y U (L F' L' F) (L' U' L)", "source": "jperm-f2l"},
+        {"text": "U (R U' R') U' (F' U F)", "source": "cubeskills-f2l"},
+        {"text": "y (L F L') (U' L' U L) F'", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-both-in-slot-1",
+      "set": "f2l",
+      "name": "Both in slot 1",
+      "group": "Both in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "R", "edge": "FR", "frontFaces": "F"},
+      "algs": [
+        {"text": "(R U' R') U (R U2 R' U R U' R')", "source": "jperm-f2l"},
+        {"text": "(R U R') U2' (R U' R' U) (R U R')", "source": "cubeskills-f2l"},
+        {"text": "y' (L' U L) U (L' U' L U2' L' U L)", "source": "jperm-f2l", "broken": "As printed, this solves the back-left slot, not the front-right slot in its picture."}
+      ]
+    },
+    {
+      "id": "f2l-both-in-slot-2",
+      "set": "f2l",
+      "name": "Both in slot 2",
+      "group": "Both in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "F", "edge": "FR", "frontFaces": "F"},
+      "algs": [
+        {"text": "(R U' R') U' (R U R' U2 R U' R')", "source": "jperm-f2l"},
+        {"text": "(R U R' U') R U2 R' U' (R U R')", "source": "cubeskills-f2l"},
+        {"text": "y' (L' U L) U' (L' U2' L U' L' U L)", "source": "jperm-f2l", "broken": "As printed, this solves the back-left slot, not the front-right slot in its picture."}
+      ]
+    },
+    {
+      "id": "f2l-both-in-slot-3",
+      "set": "f2l",
+      "name": "Both in slot 3",
+      "group": "Both in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "R", "edge": "FR", "frontFaces": "R"},
+      "algs": [
+        {"text": "(R U' R') (F' L' U2 L F)", "source": "jperm-f2l"},
+        {"text": "(R U R' U') (R U' R') U2 y' (R' U' R)", "source": "cubeskills-f2l"},
+        {"text": "y (F R U2' R' F') (L' U' L)", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-both-in-slot-4",
+      "set": "f2l",
+      "name": "Both in slot 4",
+      "group": "Both in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "F", "edge": "FR", "frontFaces": "R"},
+      "algs": [
+        {"text": "y (L' U L) (F R U2' R' F')", "source": "jperm-f2l"},
+        {"text": "(F' U F) U2 (R U R' U) (R U' R')", "source": "cubeskills-f2l"},
+        {"text": "(F' L' U2 L F) (R U R')", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "f2l-both-in-slot-5",
+      "set": "f2l",
+      "name": "Both in slot 5",
+      "group": "Both in slot",
+      "pattern": {"corner": "DFR", "whiteFaces": "D", "edge": "FR", "frontFaces": "R"},
+      "algs": [
+        {"text": "R2' U2' F R2 F' U2' R' U R'", "source": "jperm-f2l"},
+        {"text": "(R U' R') d (R' U2 R) U2' (R' U R)", "source": "cubeskills-f2l"},
+        {"text": "y L2 U2 F' L2' F U2 L U' L", "source": "jperm-f2l"}
+      ]
+    }
+  ]
+}

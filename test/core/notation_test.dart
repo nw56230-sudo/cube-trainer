@@ -40,6 +40,28 @@ void main() {
       }
     });
 
+    test('a number after a bracketed group repeats the group', () {
+      expect(
+        Algorithm.parse("(U R U' R')3").toString(),
+        "U R U' R' U R U' R' U R U' R'",
+      );
+      expect(Algorithm.parse("F (R U)2 F'").toString(), "F R U R U F'");
+      expect(Algorithm.parse('((R U)2 F)2').toString(), 'R U R U F R U R U F');
+    });
+
+    test(
+      'a repeat count needs a group, and errors still point at the text',
+      () {
+        expect(() => Algorithm.parse('R U)2'), throwsFormatException);
+        try {
+          Algorithm.parse('(R U)2 Q');
+          fail('should not parse');
+        } on FormatException catch (e) {
+          expect(e.offset, 7);
+        }
+      },
+    );
+
     test('empty text is the empty algorithm', () {
       expect(Algorithm.parse('  ').isEmpty, isTrue);
     });

@@ -160,4 +160,43 @@ void main() {
     }
     expect(counts, everyElement(9));
   });
+
+  group('CubeState.solvedBy: the cube an alg solves, centres home', () {
+    CubeState solvedBy(String alg) => CubeState.solvedBy(Algorithm.parse(alg));
+
+    test('running the alg on it gives a solved cube, centres start home', () {
+      for (final alg in [
+        "R U R' U'",
+        "y L' U' L",
+        "x R' U R' D2 R U' R' D2 R2",
+      ]) {
+        final c = solvedBy(alg);
+        for (final f in Face.values) {
+          expect(c[f.centre], f.index, reason: alg);
+        }
+        expect(c.applyText(alg).isSolved, isTrue, reason: alg);
+      }
+    });
+
+    test('a starting rotation does not move the problem to another place', () {
+      // y then left-hand moves works on the slot that was front-right.
+      expect(solvedBy("y L' U' L").unsolvedSlots, {'FR'});
+      expect(solvedBy("R U R'").unsolvedSlots, {'FR'});
+      // This A-perm starts with x: the case must still be in the top layer.
+      final a = solvedBy("x R' U R' D2 R U' R' D2 R2");
+      expect(a.f2lSolved, isTrue);
+      expect(a.topOriented, isTrue);
+    });
+  });
+
+  test('unsolvedSlots names the F2L slots that are not solved', () {
+    expect(CubeState.solved().unsolvedSlots, isEmpty);
+    expect(run('U2').unsolvedSlots, isEmpty);
+    expect(run("R U R'").unsolvedSlots, {'FR'});
+    expect(run("L' U L").unsolvedSlots, {'FL'});
+    expect(run("R' U R").unsolvedSlots, {'BR'});
+    expect(run("L U L'").unsolvedSlots, {'BL'});
+    expect(run('F').unsolvedSlots, {'FR', 'FL'});
+    expect(run("y R U R'").unsolvedSlots, {'BR'}); // seen with centres home
+  });
 }

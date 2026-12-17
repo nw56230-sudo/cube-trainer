@@ -12,10 +12,23 @@ A new session should read this file first, then continue at the first unchecked 
 - Playwright MCP failed to connect; use Playwright via npx on a test-only `flutter build web` (never shipped).
 - Flutter is not on PATH in non-interactive shells: use `export PATH="$HOME/dev/flutter/bin:$PATH"`.
 
+## Algorithm rules (from the user, apply to every stage)
+- Only use algs from SpeedCubeDB, J Perm, CubeSkills, or the SpeedSolving wiki / AlgDB. Never make up, fix or tweak an alg. If one fails a check, mark it broken and report it. If there is no trusted source, leave it empty and report it as missing.
+- Every alg stores its source (site + page URL). README lists the pages.
+- In practice only J Perm and CubeSkills are used. SpeedCubeDB's robots.txt bans AI tools, so do not fetch it. The SpeedSolving wiki blocks automated access.
+
+## Algorithm data: how it works
+- `assets/algs.json`: `pattern` is read from the CubeSkills pictures, the main alg is J Perm's, so each case is checked across two sites. `test/data/answer_key.dart` holds a second set of pictures for checking the names.
+- `AlgLibrary.parse` runs every alg on the simulator. Only algs that pass end up in `AlgCase.algs`; the rest go to `broken`. Use `problemWith` to check custom algs too.
+- Case ids are saved in progress.json, so never change them.
+- F2L names ("White up 1") follow the headings and order of J Perm's sheet. Neither sheet prints the usual F2L numbers.
+- An alternate can start from a different angle than the main alg. Draw each picture with `CubeState.solvedBy(alg)` for the alg being shown.
+- Still to add by stage 5: the 2-look sets (jperm.net/algs/2look/oll and /pll) and the one-line recognition tips.
+
 ## Stages
 - [x] 1. Scaffold + repo
 - [x] 2. Simulator + tests (lib/core/cube, test/core). CI workflow added early (analyze + test on every push)
-- [ ] 3. Alg data + checks
+- [x] 3. Alg data + checks (assets/algs.json, lib/data, test/data). Start screen lists the broken algs
 - [ ] 4. Design system + app shell
 - [ ] 5. Learn tab
 - [ ] 6. Practise modes

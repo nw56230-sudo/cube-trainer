@@ -8,3 +8,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 - Project scaffold (Flutter, Windows + Linux + iOS targets).
 - 3x3 cube simulator (geometry-derived moves, all standard notation), notation parser, solved-state checks, unit tests.
 - GitHub Actions CI: `flutter analyze` + `flutter test` on every push.
+- Algorithm data for all 119 cases (21 PLL, 57 OLL, 41 F2L): 266 algs from J Perm and CubeSkills, each with its source page.
+- Every alg is checked on the simulator at startup. The start screen shows the result, the broken algs and all cases.
+- Unit tests for the data: completeness, duplicates, alternates, names, sources and single-move typos.
