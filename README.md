@@ -37,8 +37,8 @@ case, without disturbing anything else. The tests also check that:
 - every name matches a second, separate picture of that case
 - one wrong, missing or swapped move in any alg is noticed
 
-An alg that fails is never corrected or used. It goes on the app's "Broken
-algs" list.
+An alg that fails is never corrected or used. It goes on the
+"Broken algs" list under Settings > Algorithm check.
 
 ## Known gaps
 
@@ -59,3 +59,8 @@ flutter run -d linux     # on Windows: flutter run -d windows
 ```
 
 License: MIT
+
+## Font
+
+[Inter](https://rsms.me/inter/) by The Inter Project Authors, under the
+[SIL Open Font License](assets/fonts/Inter-LICENSE.txt).

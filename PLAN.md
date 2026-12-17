@@ -7,7 +7,8 @@ A new session should read this file first, then continue at the first unchecked 
 - Repo: github.com/nw56230-sudo/cube-trainer (public, MIT).
 - Platforms: Linux (CachyOS) + Windows 10 first; iOS later (unsigned .ipa via GitHub Actions on macOS), keep iOS-compatible. Do not start iOS until asked.
 - Packages (checked with Context7): flutter_riverpod, file_picker, path_provider, path, crypto. No custom cube images: all drawn by the simulator via CustomPainter.
-- Design: indigo `#6366F1` on slate `#0F172A` (dark), matching light theme. Inter font (bundled, offline). NOT minimalist: expressive and characterful, but uncluttered. Red only for errors. Status = New (grey) / Learning (amber) / Learned (green), with icon + label. 8px grid, 48px min touch targets, 150-250ms motion, respect reduced motion. Side rail on desktop, bottom bar on phone.
+- Design (user, 2026-12-17; replaces the older "expressive, indigo" direction): dark theme first, calm and minimal (ADHD-friendly), cube sticker colours are the only bright colours. Details under "Design rules". The light theme from the original prompt comes after the dark look is approved.
+- Keep the one-handed algs as alternates, labelled (user).
 - Default progress file: Linux /mnt/media/CubeTrainer/progress.json (sda2, NTFS, approved). Windows: ask on first launch, remember.
 - Playwright MCP failed to connect; use Playwright via npx on a test-only `flutter build web` (never shipped).
 - Flutter is not on PATH in non-interactive shells: use `export PATH="$HOME/dev/flutter/bin:$PATH"`.
@@ -25,12 +26,22 @@ A new session should read this file first, then continue at the first unchecked 
 - An alternate can start from a different angle than the main alg. Draw each picture with `CubeState.solvedBy(alg)` for the alg being shown.
 - Still to add by stage 5: the 2-look sets (jperm.net/algs/2look/oll and /pll) and the one-line recognition tips.
 
+## Design rules
+- Idea: the interface is the dark mat, the cube is the only coloured thing on it. `test/ui/theme_test.dart` fails if an interface colour gets bright, text gets smaller than 13 or contrast gets too low.
+- All colours, sizes and spacing are in `lib/ui/theme.dart`; shared parts in `lib/ui/components.dart`; cube pictures in `lib/ui/case_picture.dart`. See everything at once with `flutter run -t tool/design_sheet.dart`.
+- The greyed indigo accent is only for the one main button, progress bars and small marks. Errors are muted rose.
+- Status is told by shape plus a word, not colour: New = empty ring, Learning = half-filled, Learned = tick.
+- One left-aligned column, 720 wide at most; reading text 480. Tabs at the side from 600 px, at the bottom below that. Targets 48 px or more. No decorative motion, no small labels above headings, no cards inside cards.
+- Inner pages open inside the tab (the tabs stay visible) using `PageColumn`, which adds the back button.
+- Keyboard: Ctrl/Cmd + 1 to 4 switch tabs; plain digits stay free for Recognition mode. `lib/ui/shell.dart` skips pages without controls when pressing Tab (`ExcludeFocusTraversal`): when a tab is built, include it there.
+- Screenshots: copy the project to a temp folder, `flutter create --platforms=web .`, `flutter build web --no-web-resources-cdn`, then Playwright at 1280x800 and 390x844. No `web/` folder in the repo.
+
 ## Stages
 - [x] 1. Scaffold + repo
 - [x] 2. Simulator + tests (lib/core/cube, test/core). CI workflow added early (analyze + test on every push)
-- [x] 3. Alg data + checks (assets/algs.json, lib/data, test/data). Start screen lists the broken algs
-- [ ] 4. Design system + app shell
-- [ ] 5. Learn tab
+- [x] 3. Alg data + checks (assets/algs.json, lib/data, test/data)
+- [x] 4. Design system + app shell (lib/ui). The check result and broken algs are under Settings > Algorithm check. Wait for the user's OK on the look before stage 5
+- [ ] 5. Learn tab (also: F2L picture, 2-look sets, tips)
 - [ ] 6. Practise modes
 - [ ] 7. Stats
 - [ ] 8. Settings + sync

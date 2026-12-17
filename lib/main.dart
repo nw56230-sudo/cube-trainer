@@ -1,11 +1,17 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import 'data/alg_library.dart';
-import 'ui/alg_check_screen.dart';
+import 'ui/shell.dart';
+import 'ui/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/fonts/Inter-LICENSE.txt');
+    yield LicenseEntryWithLineBreaks(['Inter'], text);
+  });
   runApp(CubeTrainerApp(library: loadAlgs(rootBundle)));
 }
 
@@ -24,12 +30,11 @@ class CubeTrainerApp extends StatelessWidget {
     return MaterialApp(
       title: 'Cube Trainer',
       debugShowCheckedModeBanner: false,
-      theme: _theme(Brightness.light),
-      darkTheme: _theme(Brightness.dark),
+      theme: darkTheme(),
       home: FutureBuilder(
         future: library,
         builder: (context, snapshot) {
-          if (snapshot.hasData) return AlgCheckScreen(library: snapshot.data!);
+          if (snapshot.hasData) return AppShell(library: snapshot.data!);
           return Scaffold(
             body: Center(
               child: snapshot.hasError
@@ -41,20 +46,6 @@ class CubeTrainerApp extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Indigo on slate. The full design system comes with the app shell.
-ThemeData _theme(Brightness brightness) {
-  final dark = brightness == Brightness.dark;
-  return ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF6366F1),
-      brightness: brightness,
-      surface: dark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
-      surfaceContainerLow: dark ? const Color(0xFF1E293B) : Colors.white,
-    ),
-    cardTheme: const CardThemeData(margin: EdgeInsets.symmetric(vertical: 4)),
-  );
 }
 
 class _LoadError extends StatelessWidget {

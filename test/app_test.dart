@@ -27,12 +27,21 @@ AlgLibrary onlyTPerm(String alg) => AlgLibrary.parse(
   }),
 );
 
+/// Opens the result of the startup check.
+Future<void> openCheck(WidgetTester tester) async {
+  await tester.tap(find.text('Settings'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Algorithm check'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  /// Starts the app with the data file that is built into it.
+  /// Starts the app with the data file that is built into it, on that result.
   Future<void> startApp(WidgetTester tester) async {
     final library = await tester.runAsync(() => loadAlgs(rootBundle));
     await tester.pumpWidget(CubeTrainerApp(library: Future.value(library)));
     await tester.pumpAndSettle();
+    await openCheck(tester);
   }
 
   testWidgets('starting the app checks every alg and lists the broken ones', (
@@ -51,6 +60,12 @@ void main() {
     tester,
   ) async {
     await startApp(tester);
+    await tester.scrollUntilVisible(
+      find.text('PLL'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('PLL'));
     await tester.pumpAndSettle();
     final main = find.text("M2 U M U2 M' U M2");
@@ -76,6 +91,7 @@ void main() {
     final library = onlyTPerm("R U R' U'");
     await tester.pumpWidget(CubeTrainerApp(library: Future.value(library)));
     await tester.pumpAndSettle();
+    await openCheck(tester);
     expect(find.text('0 of 1 cases ready'), findsOneWidget);
     expect(find.text('Broken algs (1)'), findsOneWidget);
     expect(find.text("R U R' U'"), findsOneWidget);
@@ -87,6 +103,7 @@ void main() {
     final library = Future.value(onlyTPerm(alg));
     await tester.pumpWidget(CubeTrainerApp(library: library));
     await tester.pumpAndSettle();
+    await openCheck(tester);
     await tester.tap(find.text('PLL'));
     await tester.pumpAndSettle();
     final left = tester.getTopLeft(find.text('PLL')).dx;

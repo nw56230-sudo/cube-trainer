@@ -1,9 +1,9 @@
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../core/cube/cube.dart';
 import '../data/alg_library.dart';
+import 'components.dart';
+import 'theme.dart';
 
 /// Result of the startup check: what passed, what is broken, and every case
 /// with its algs and where they came from.
@@ -13,28 +13,17 @@ class AlgCheckScreen extends StatelessWidget {
   final AlgLibrary library;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, window) => ListView(
-            padding: EdgeInsets.symmetric(
-              horizontal: max(16, (window.maxWidth - 760) / 2),
-              vertical: 24,
-            ),
-            children: [
-              _Summary(library),
-              const SizedBox(height: 24),
-              _BrokenAlgs(library.broken),
-              const SizedBox(height: 8),
-              for (final set in AlgSet.values)
-                _SetCard(set, [...library.cases.where((c) => c.set == set)]),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PageColumn(
+    title: 'Algorithm check',
+    children: [
+      _Summary(library),
+      const SizedBox(height: Gap.l),
+      _BrokenAlgs(library.broken),
+      const SizedBox(height: Gap.s),
+      for (final set in AlgSet.values)
+        _SetCard(set, [...library.cases.where((c) => c.set == set)]),
+    ],
+  );
 }
 
 class _Summary extends StatelessWidget {
@@ -52,8 +41,6 @@ class _Summary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Cube Trainer', style: theme.textTheme.titleMedium),
-        const SizedBox(height: 4),
         Row(
           spacing: 12,
           children: [
@@ -65,7 +52,7 @@ class _Summary extends StatelessWidget {
             Expanded(
               child: Text(
                 '$ready of $total cases ready',
-                style: theme.textTheme.headlineMedium,
+                style: theme.textTheme.titleLarge,
               ),
             ),
           ],
@@ -90,7 +77,7 @@ class _BrokenAlgs extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 12,
+          spacing: Gap.xs,
           children: [
             Text(
               broken.isEmpty
@@ -101,13 +88,16 @@ class _BrokenAlgs extends StatelessWidget {
             if (broken.isNotEmpty)
               const Text('Kept as printed, never used in lessons or drills.'),
             for (final (c, alg) in broken)
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${c.set.label}: ${c.name}', style: text.titleSmall),
-                  _Alg(alg),
-                  Text(alg.reason!),
-                ],
+              Padding(
+                padding: const EdgeInsets.only(top: Gap.m),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${c.set.label}: ${c.name}', style: text.titleSmall),
+                    _Alg(alg),
+                    ReadingText(alg.reason!),
+                  ],
+                ),
               ),
           ],
         ),
@@ -180,9 +170,8 @@ class _Alg extends StatelessWidget {
         children: [
           Text(
             alg.text,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              fontWeight: main ? FontWeight.w700 : null,
-            ),
+            style: algStyle(context)
+                .copyWith(fontWeight: main ? FontWeight.w600 : null),
           ),
           Text(
             '${alg.source.site}, ${alg.source.title}',

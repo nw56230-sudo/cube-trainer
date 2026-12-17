@@ -60,6 +60,14 @@ flutter:
 
   assets:
     - assets/algs.json
+    - assets/fonts/Inter-LICENSE.txt
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
 
   # To add assets to your application, add an assets section, like this:
   # assets:
