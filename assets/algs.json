@@ -2,6 +2,8 @@
   "sources": {
     "jperm-pll": {"site": "J Perm", "title": "PLL Algorithms", "url": "https://jperm.net/algs/pll"},
     "jperm-oll": {"site": "J Perm", "title": "OLL Algorithms", "url": "https://jperm.net/algs/oll"},
+    "jperm-2look-oll": {"site": "J Perm", "title": "2-Look OLL", "url": "https://jperm.net/algs/2look/oll"},
+    "jperm-2look-pll": {"site": "J Perm", "title": "2-Look PLL", "url": "https://jperm.net/algs/2look/pll"},
     "jperm-f2l": {"site": "J Perm", "title": "Best F2L Algorithms (PDF)", "url": "https://drive.google.com/file/d/1nzAXYUWZJ6H2wIOXaHdWXep3W57tArbR/view", "linkedFrom": "https://jperm.net/3x3/cfop/f2l"},
     "jperm-oh-pll": {"site": "J Perm", "title": "One-Handed PLL", "url": "https://jperm.net/algs/oh/pll"},
     "jperm-oh-oll": {"site": "J Perm", "title": "One-Handed OLL", "url": "https://jperm.net/algs/oh/oll"},
@@ -602,6 +604,7 @@
       "id": "oll-21",
       "set": "oll",
       "name": "OLL 21",
+      "nickname": "H",
       "group": "Cross",
       "pattern": [
         ".Y.Y.",
@@ -619,6 +622,7 @@
       "id": "oll-22",
       "set": "oll",
       "name": "OLL 22",
+      "nickname": "Pi",
       "group": "Cross",
       "pattern": [
         "...Y.",
@@ -635,6 +639,7 @@
       "id": "oll-23",
       "set": "oll",
       "name": "OLL 23",
+      "nickname": "U",
       "group": "Cross",
       "pattern": [
         ".....",
@@ -652,6 +657,7 @@
       "id": "oll-24",
       "set": "oll",
       "name": "OLL 24",
+      "nickname": "T",
       "group": "Cross",
       "pattern": [
         ".Y...",
@@ -669,6 +675,7 @@
       "id": "oll-25",
       "set": "oll",
       "name": "OLL 25",
+      "nickname": "L",
       "group": "Cross",
       "pattern": [
         ".....",
@@ -686,6 +693,7 @@
       "id": "oll-26",
       "set": "oll",
       "name": "OLL 26",
+      "nickname": "Antisune",
       "group": "Cross",
       "pattern": [
         ".....",
@@ -703,6 +711,7 @@
       "id": "oll-27",
       "set": "oll",
       "name": "OLL 27",
+      "nickname": "Sune",
       "group": "Cross",
       "pattern": [
         ".Y...",
@@ -1691,6 +1700,59 @@
         {"text": "R2' U2' F R2 F' U2' R' U R'", "source": "jperm-f2l"},
         {"text": "(R U' R') d (R' U2 R) U2' (R' U R)", "source": "cubeskills-f2l"},
         {"text": "y L2 U2 F' L2' F U2 L U' L", "source": "jperm-f2l"}
+      ]
+    },
+    {
+      "id": "oll-edges-dot",
+      "set": "ollEdges",
+      "name": "Dot Shape",
+      "group": "Edges",
+      "pattern": "",
+      "algs": [
+        {"text": "F R U R' U' F' f R U R' U' f'", "source": "jperm-2look-oll"}
+      ]
+    },
+    {
+      "id": "oll-edges-l",
+      "set": "ollEdges",
+      "name": "L-Shape",
+      "group": "Edges",
+      "pattern": "UL UB",
+      "algs": [
+        {"text": "f R U R' U' f'", "source": "jperm-2look-oll"},
+        {"text": "y2 F U R U' R' F'", "source": "jperm-2look-oll"},
+        {"text": "y2 r U R' U' r' R (U R U' R')", "source": "jperm-2look-oll"}
+      ]
+    },
+    {
+      "id": "oll-edges-i",
+      "set": "ollEdges",
+      "name": "I-Shape",
+      "group": "Edges",
+      "pattern": "UL UR",
+      "algs": [
+        {"text": "F R U R' U' F'", "source": "jperm-2look-oll"},
+        {"text": "R U R' U' M' U R U' r'", "source": "jperm-2look-oll"}
+      ]
+    },
+    {
+      "id": "pll-corners-headlights",
+      "set": "pllCorners",
+      "name": "Headlights",
+      "group": "Corners",
+      "pattern": "UFR<>UBR",
+      "algs": [
+        {"text": "R U R' U' R' F R2 U' R' U' R U R' F'", "source": "jperm-2look-pll"}
+      ]
+    },
+    {
+      "id": "pll-corners-diagonal",
+      "set": "pllCorners",
+      "name": "Diagonal",
+      "group": "Corners",
+      "pattern": "UBL<>UFR",
+      "algs": [
+        {"text": "F R U' R' U' R U R' F' R U R' U' R' F R F'", "source": "jperm-2look-pll"}
       ]
     }
   ]

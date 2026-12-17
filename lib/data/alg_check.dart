@@ -7,6 +7,20 @@ const _slotNames = {
   'BR': 'back-right',
 };
 
+/// Reads [text] and checks it with [problemWith]. The moves are empty if it
+/// can't be read.
+(Algorithm, String?) readAlg(String text, AlgSet set, CubeState pattern) {
+  try {
+    final moves = Algorithm.parse(text);
+    return (moves, problemWith(moves, set, pattern));
+  } on FormatException catch (e) {
+    return (
+      Algorithm.empty,
+      "Can't be read: unknown move '${text[e.offset!]}'.",
+    );
+  }
+}
+
 /// Runs [alg] on the simulator and says, in plain words, why it does not solve
 /// the case that [pattern] shows. Null means it does.
 ///
@@ -31,7 +45,8 @@ String? problemWith(Algorithm alg, AlgSet set, CubeState pattern) {
     }
   } else if (!solves.f2lSolved) {
     return 'Breaks F2L.';
-  } else if (set == AlgSet.pll && !solves.topOriented) {
+  } else if ((set == AlgSet.pll || set == AlgSet.pllCorners) &&
+      !solves.topOriented) {
     return 'Twists the last layer.';
   }
   return 'Solves a different case.';

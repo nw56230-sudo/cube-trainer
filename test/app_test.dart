@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cube_trainer/data/alg_library.dart';
+import 'package:cube_trainer/data/progress.dart';
 import 'package:cube_trainer/main.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
@@ -39,7 +40,12 @@ void main() {
   /// Starts the app with the data file that is built into it, on that result.
   Future<void> startApp(WidgetTester tester) async {
     final library = await tester.runAsync(() => loadAlgs(rootBundle));
-    await tester.pumpWidget(CubeTrainerApp(library: Future.value(library)));
+    await tester.pumpWidget(
+      CubeTrainerApp(
+        library: Future.value(library),
+        progress: Future.value(Progress()),
+      ),
+    );
     await tester.pumpAndSettle();
     await openCheck(tester);
   }
@@ -48,8 +54,8 @@ void main() {
     tester,
   ) async {
     await startApp(tester);
-    expect(find.text('119 of 119 cases ready'), findsOneWidget);
-    expect(find.text('266 algs passed the simulator check'), findsOneWidget);
+    expect(find.text('124 of 124 cases ready'), findsOneWidget);
+    expect(find.text('274 algs passed the simulator check'), findsOneWidget);
     expect(find.text('Broken algs (2)'), findsOneWidget);
     expect(find.text("y' (L' U L) U (L' U' L U2' L' U L)"), findsOneWidget);
     expect(find.text("y' (L' U L) U' (L' U2' L U' L' U L)"), findsOneWidget);
@@ -89,7 +95,12 @@ void main() {
     tester,
   ) async {
     final library = onlyTPerm("R U R' U'");
-    await tester.pumpWidget(CubeTrainerApp(library: Future.value(library)));
+    await tester.pumpWidget(
+      CubeTrainerApp(
+        library: Future.value(library),
+        progress: Future.value(Progress()),
+      ),
+    );
     await tester.pumpAndSettle();
     await openCheck(tester);
     expect(find.text('0 of 1 cases ready'), findsOneWidget);
@@ -101,7 +112,9 @@ void main() {
   testWidgets('an opened list lines up with its heading', (tester) async {
     const alg = "R U R' U' R' F R2 U' R' U' R U R' F'";
     final library = Future.value(onlyTPerm(alg));
-    await tester.pumpWidget(CubeTrainerApp(library: library));
+    await tester.pumpWidget(
+      CubeTrainerApp(library: library, progress: Future.value(Progress())),
+    );
     await tester.pumpAndSettle();
     await openCheck(tester);
     await tester.tap(find.text('PLL'));
@@ -114,7 +127,9 @@ void main() {
   testWidgets('a damaged data file shows what is wrong', (tester) async {
     final broken = Future<AlgLibrary>.error(const FormatException('pll-t: x'))
       ..ignore(); // the app listens to it a moment later
-    await tester.pumpWidget(CubeTrainerApp(library: broken));
+    await tester.pumpWidget(
+      CubeTrainerApp(library: broken, progress: Future.value(Progress())),
+    );
     await tester.pumpAndSettle();
     expect(find.textContaining("algorithms can't be loaded"), findsOneWidget);
     expect(find.textContaining('pll-t: x'), findsOneWidget);

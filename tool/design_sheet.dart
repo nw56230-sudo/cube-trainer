@@ -4,6 +4,7 @@ library;
 
 import 'package:cube_trainer/core/cube/cube.dart';
 import 'package:cube_trainer/data/alg_library.dart';
+import 'package:cube_trainer/data/progress.dart';
 import 'package:cube_trainer/main.dart';
 import 'package:cube_trainer/ui/case_picture.dart';
 import 'package:cube_trainer/ui/components.dart';
@@ -39,13 +40,16 @@ class _Sheet extends StatelessWidget {
         width: 168,
         child: CaseTile(
           picture: CasePicture(
+            c.set,
             CubeState.solvedBy(c.algs.first.moves),
             label: '${c.set.label} ${c.name}',
-            onlyTop: c.set == AlgSet.oll,
           ),
           name: c.name,
+          title: c.title,
           status: status,
-          onTap: () {},
+          onOpen: () {},
+          onStatus: () {},
+          onSelect: () {},
         ),
       );
     }
@@ -114,6 +118,9 @@ class _Sheet extends StatelessWidget {
                 tile('oll-27', CaseStatus.learned),
                 tile('oll-45', CaseStatus.learning),
                 tile('oll-2', CaseStatus.fresh),
+                tile('oll-edges-l', CaseStatus.fresh),
+                tile('pll-corners-headlights', CaseStatus.fresh),
+                tile('f2l-white-up-1', CaseStatus.fresh),
               ],
             ),
           ),

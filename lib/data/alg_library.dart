@@ -20,6 +20,9 @@ class AlgSource {
   final String? linkedFrom;
 }
 
+/// For algs typed in by the user.
+const yourOwn = AlgSource(site: 'You', title: 'Your own alg', url: '');
+
 /// One way to solve a case.
 class CaseAlg {
   const CaseAlg({
@@ -44,6 +47,8 @@ class CaseAlg {
   /// Why the data file says not to use it, or null.
   final String? markedBroken;
 
+  bool get isOwn => source == yourOwn;
+
   bool get isBroken => problem != null || markedBroken != null;
 
   /// Why it is broken, in plain words.
@@ -55,6 +60,7 @@ class AlgCase {
     required this.id,
     required this.set,
     required this.name,
+    this.nickname,
     required this.group,
     required this.pattern,
     required this.algs,
@@ -66,7 +72,19 @@ class AlgCase {
 
   final AlgSet set;
   final String name;
+
+  /// What J Perm calls it in 2-look OLL, such as "Sune" for OLL 27.
+  final String? nickname;
+
   final String group;
+
+  /// The name with enough around it to stand on its own: "T perm",
+  /// "OLL 27 (Sune)".
+  String get title => set == AlgSet.pll
+      ? '$name perm'
+      : nickname == null
+      ? name
+      : '$name ($nickname)';
 
   /// A cube showing the case, drawn from a picture and not from [algs].
   final CubeState pattern;
@@ -145,6 +163,7 @@ AlgCase _case(Object? json, Map<String, AlgSource> sources) {
         id: id,
         set: set,
         name: name,
+        nickname: json['nickname'] as String?,
         group: group,
         pattern: pattern,
         algs: List.unmodifiable(algs.where((a) => !a.isBroken)),
@@ -158,7 +177,8 @@ AlgCase _case(Object? json, Map<String, AlgSource> sources) {
 }
 
 CubeState _pattern(AlgSet set, Object picture) => switch ((set, picture)) {
-  (AlgSet.pll, final String arrows) => pllCube(arrows),
+  (AlgSet.pll || AlgSet.pllCorners, final String arrows) => pllCube(arrows),
+  (AlgSet.ollEdges, final String good) => ollEdgesCube(good),
   (AlgSet.oll, final List<dynamic> rows) => ollCube([
     for (final row in rows) '$row',
   ]),
@@ -190,14 +210,7 @@ CaseAlg _alg(
     final source =
         sources[sourceId] ??
         (throw FormatException('unknown source "$sourceId"'));
-    var moves = const Algorithm([]);
-    String? problem;
-    try {
-      moves = Algorithm.parse(text);
-      problem = problemWith(moves, set, pattern);
-    } on FormatException catch (e) {
-      problem = "Can't be read: unknown move '${text[e.offset!]}'.";
-    }
+    final (moves, problem) = readAlg(text, set, pattern);
     return CaseAlg(
       text: text,
       moves: moves,

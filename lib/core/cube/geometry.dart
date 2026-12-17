@@ -81,6 +81,15 @@ class StickerSpot {
   final Vec position;
 
   Vec get normal => face.normal;
+
+  /// How many stickers its piece has: 1 for a centre, 2 for an edge, 3 for a
+  /// corner.
+  int get _pieceSize =>
+      position.$1.abs() + position.$2.abs() + position.$3.abs();
+
+  bool get isCentre => _pieceSize == 1;
+  bool get isEdge => _pieceSize == 2;
+  bool get isCorner => _pieceSize == 3;
 }
 
 /// All 54 sticker slots, indexed by sticker index.

@@ -41,6 +41,12 @@ void main() {
       expect(casesOf(AlgSet.f2l), hasLength(41));
     });
 
+    test('and the 5 cases that only exist in 2-look OLL and PLL', () {
+      expect(casesOf(AlgSet.ollEdges), hasLength(3));
+      expect(casesOf(AlgSet.pllCorners), hasLength(2));
+      expect(library.cases, hasLength(21 + 57 + 41 + 5));
+    });
+
     test('they are exactly the cases a real cube can show', () {
       const reach = {
         AlgSet.pll: [
@@ -49,7 +55,13 @@ void main() {
         ],
         AlgSet.oll: ["R U R' U R U2 R'", "F R U R' U' F'"],
         AlgSet.f2l: ["R U R'", "R U' R'", "F' U F", "F' U' F"],
+        AlgSet.ollEdges: ["R U R' U R U2 R'", "F R U R' U' F'"],
+        AlgSet.pllCorners: [
+          "R U R' U' R' F R2 U' R' U' R U R' F'",
+          "M2 U M U2 M' U M2",
+        ],
       };
+      expect(reach.keys.toSet(), AlgSet.values.toSet());
       for (final MapEntry(key: set, value: algs) in reach.entries) {
         final possible = _reachableCases(set, algs)
           ..remove(caseKey(set, CubeState.solved()));
@@ -74,8 +86,15 @@ void main() {
     test('ids are unique and safe to save in progress.json', () {
       final ids = {for (final c in library.cases) c.id};
       expect(ids, hasLength(library.cases.length));
+      const start = {
+        AlgSet.pll: 'pll',
+        AlgSet.oll: 'oll',
+        AlgSet.f2l: 'f2l',
+        AlgSet.ollEdges: 'oll-edges',
+        AlgSet.pllCorners: 'pll-corners',
+      };
       for (final c in library.cases) {
-        expect(c.id, matches(RegExp('^${c.set.name}(-[a-z0-9]+)+\$')));
+        expect(c.id, matches(RegExp('^${start[c.set]}(-[a-z0-9]+)+\$')));
       }
     });
   });
@@ -118,6 +137,25 @@ void main() {
         expect(effect.crossSolved, isTrue, reason: why);
         expect(CubeState.solvedBy(a.moves).unsolvedSlots, {'FR'}, reason: why);
         expect(_fromSomeAngle(c, a, (cube) => cube.f2lSolved), why);
+      }
+    });
+
+    test('2-look: the edges or corners are solved, F2L stays solved', () {
+      for (final (c, a) in offered) {
+        final why = '${c.name}: ${a.text}';
+        final effect = CubeState.solved().apply(a.moves);
+        if (c.set == AlgSet.ollEdges) {
+          expect(effect.f2lSolved, isTrue, reason: why);
+          expect(c.pattern.topEdgesOriented, isFalse, reason: why);
+          expect(_fromSomeAngle(c, a, (cube) => cube.topEdgesOriented), why);
+        } else if (c.set == AlgSet.pllCorners) {
+          expect(effect.f2lSolved && effect.topOriented, isTrue, reason: why);
+          expect(c.pattern.topCornersSolvedUpToAuf, isFalse, reason: why);
+          expect(
+            _fromSomeAngle(c, a, (cube) => cube.topCornersSolvedUpToAuf),
+            why,
+          );
+        }
       }
     });
 
@@ -172,6 +210,10 @@ void main() {
             edge: p.$3,
             frontFaces: p.$4,
           ),
+        for (final MapEntry(key: name, value: good) in ollEdgesKey.entries)
+          name: ollEdgesCube(good),
+        for (final MapEntry(key: name, value: arrows) in pllCornersKey.entries)
+          name: pllCube(arrows),
       };
       expect({for (final c in library.cases) c.name}, key.keys.toSet());
       for (final c in library.cases) {
@@ -180,6 +222,16 @@ void main() {
           caseKey(c.set, key[c.name]!),
           reason: c.name,
         );
+      }
+    });
+
+    test('J Perm nicknames are on the right OLL cases', () {
+      final nicknamed = {for (final c in library.cases) ?c.nickname: c};
+      expect(nicknamed.keys.toSet(), nicknameKey.keys.toSet());
+      for (final MapEntry(key: name, value: c) in nicknamed.entries) {
+        final alg = Algorithm.parse(nicknameKey[name]!);
+        expect(c.set, AlgSet.oll);
+        expect(keyOf(c.set, alg), caseKey(c.set, c.pattern), reason: name);
       }
     });
 
@@ -300,6 +352,12 @@ void main() {
       final from = (jsonDecode(text) as Map)['patternsFrom'] as Map;
       final ids = (jsonDecode(text) as Map)['sources'] as Map;
       for (final c in library.cases) {
+        // The five 2-look cases are too simple to need a picture: the test
+        // above shows that there are no others.
+        if (!from.containsKey(c.set.name)) {
+          expect(c.set, isIn([AlgSet.ollEdges, AlgSet.pllCorners]));
+          continue;
+        }
         final pictureSite = ids[from[c.set.name]]['site'];
         expect(c.algs.first.source.site, isNot(pictureSite), reason: c.name);
       }

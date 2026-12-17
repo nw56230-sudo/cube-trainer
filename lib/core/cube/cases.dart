@@ -11,7 +11,13 @@ import 'move.dart';
 enum AlgSet {
   pll('PLL'),
   oll('OLL'),
-  f2l('F2L');
+  f2l('F2L'),
+
+  /// The first look of 2-look OLL: only the top edges matter.
+  ollEdges('2-look OLL'),
+
+  /// The first look of 2-look PLL: only the top corners matter.
+  pllCorners('2-look PLL');
 
   const AlgSet(this.label);
 
@@ -74,6 +80,23 @@ CubeState ollCube(List<String> picture) {
   return CubeState.fromFacelets(cube.join());
 }
 
+/// A cube on which only the edges at [good] (such as `UL UR`) show the top
+/// colour. The corners are all right, which does not matter for 2-look OLL.
+CubeState ollEdgesCube(String good) {
+  final right = good.split(' ').where((e) => e.isNotEmpty).toList();
+  if (right.any((e) => !_topEdges.contains(e)) ||
+      right.toSet().length != right.length ||
+      right.length.isOdd) {
+    throw FormatException('No real cube has just these edges right: "$good"');
+  }
+  final cube = _solvedStickers();
+  for (final at in _topEdges.where((e) => !right.contains(e))) {
+    final side = _face(at[1]);
+    _put(cube, piece: at, at: at, sticker: Face.u, facing: side);
+  }
+  return CubeState.fromFacelets(cube.join());
+}
+
 String _cell(List<String> picture, Vec position, Face face) =>
     picture[position.$3 + face.normal.$3 + 2][position.$1 + face.normal.$1 + 2];
 
@@ -117,12 +140,16 @@ bool isDone(AlgSet set, CubeState cube) => switch (set) {
   AlgSet.pll => cube.f2lAndLastLayerSolvedUpToAuf,
   AlgSet.oll => cube.f2lSolved && cube.topOriented,
   AlgSet.f2l => cube.f2lSolved,
+  AlgSet.ollEdges => cube.f2lSolved && cube.topEdgesOriented,
+  AlgSet.pllCorners =>
+    cube.f2lSolved && cube.topOriented && cube.topCornersSolvedUpToAuf,
 };
 
 /// Text that is equal for two cubes exactly when they show the same case.
 ///
 /// Turning the top layer first never matters. For PLL a last U turn does not
-/// matter either, for OLL the permutation, for F2L the whole last layer.
+/// matter either, for OLL the permutation, for F2L the whole last layer. The
+/// 2-look sets only look at the edges or at the corners.
 /// [cube] must have its centres home.
 String caseKey(AlgSet set, CubeState cube) {
   final keys = <String>[];
@@ -130,10 +157,13 @@ String caseKey(AlgSet set, CubeState cube) {
   for (var auf = 0; auf < 4; auf++) {
     switch (set) {
       case AlgSet.oll:
-        keys.add([for (final i in _top) c[i] == 0 ? 'Y' : '.'].join());
-      case AlgSet.pll:
+        keys.add(_yellow(c, _top));
+      case AlgSet.ollEdges:
+        keys.add(_yellow(c, _topEdgeStickers));
+      case AlgSet.pll || AlgSet.pllCorners:
+        final stickers = set == AlgSet.pll ? _top : _topCornerStickers;
         for (var shift = 0; shift < 4; shift++) {
-          keys.add([for (final i in _top) _shifted(c[i], shift)].join());
+          keys.add([for (final i in stickers) _shifted(c[i], shift)].join());
         }
       case AlgSet.f2l:
         keys.add(_pairStickers(c).join(' '));
@@ -149,6 +179,19 @@ final List<int> _top = [
   for (final s in stickerSpots)
     if (s.position.$2 == 1) s.index,
 ];
+
+final List<int> _topEdgeStickers = [
+  for (final i in _top)
+    if (stickerSpots[i].isEdge) i,
+];
+
+final List<int> _topCornerStickers = [
+  for (final i in _top)
+    if (stickerSpots[i].isCorner) i,
+];
+
+String _yellow(CubeState c, List<int> stickers) =>
+    [for (final i in stickers) c[i] == Face.u.index ? 'Y' : '.'].join();
 
 /// The side colours in the order a U turn moves them.
 const _ring = [Face.f, Face.l, Face.b, Face.r];

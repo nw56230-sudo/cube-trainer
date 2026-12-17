@@ -6,11 +6,12 @@ A new session should read this file first, then continue at the first unchecked 
 - Flutter 3.50.3 / Dart 3.14.3 at ~/dev/flutter. Project: ~/dev/cube-trainer. Org `com.nw56230`, app "Cube Trainer".
 - Repo: github.com/nw56230-sudo/cube-trainer (public, MIT).
 - Platforms: Linux (CachyOS) + Windows 10 first; iOS later (unsigned .ipa via GitHub Actions on macOS), keep iOS-compatible. Do not start iOS until asked.
-- Packages (checked with Context7): flutter_riverpod, file_picker, path_provider, path, crypto. No custom cube images: all drawn by the simulator via CustomPainter.
+- Packages: path_provider so far; file_picker, path and crypto when stage 8 needs them. Flutter's own `ChangeNotifier` + `ListenableBuilder` turned out to be enough, so no flutter_riverpod. No custom cube images: all drawn by the simulator via CustomPainter.
 - Design (user, 2026-12-17; replaces the older "expressive, indigo" direction): dark theme first, calm and minimal (ADHD-friendly), cube sticker colours are the only bright colours. Details under "Design rules". The light theme from the original prompt comes after the dark look is approved.
 - Keep the one-handed algs as alternates, labelled (user).
 - Spell it "Practice" everywhere in the app (user), also where the prompt below says "Practise".
-- Default progress file: Linux /mnt/media/CubeTrainer/progress.json (sda2, NTFS, approved). Windows: ask on first launch, remember.
+- Until stage 8 the progress file is in the app's own folder (Linux: ~/.local/share/com.nw56230.cube_trainer/progress.json).
+- Default progress file from stage 8 on: Linux /mnt/media/CubeTrainer/progress.json (sda2, NTFS, approved). Windows: ask on first launch, remember.
 - Playwright MCP failed to connect; use Playwright via npx on a test-only `flutter build web` (never shipped).
 - Flutter is not on PATH in non-interactive shells: use `export PATH="$HOME/dev/flutter/bin:$PATH"`.
 
@@ -25,7 +26,14 @@ A new session should read this file first, then continue at the first unchecked 
 - Case ids are saved in progress.json, so never change them.
 - F2L names ("White up 1") follow the headings and order of J Perm's sheet. Neither sheet prints the usual F2L numbers.
 - An alternate can start from a different angle than the main alg. Draw each picture with `CubeState.solvedBy(alg)` for the alg being shown.
-- Still to add by stage 5: the 2-look sets (jperm.net/algs/2look/oll and /pll) and the one-line recognition tips.
+- 124 cases = 119 (21 PLL, 57 OLL, 41 F2L) + 5 that only 2-look has (3 for the cross, 2 for the corners). The other 2-look cases are OLL 21 to 27 and the U, H and Z perms, so a status set in one place counts in both.
+- The "how to recognise it" tips (`lib/core/cube/tips.dart`) are worked out from the picture, so they always fit the angle shown. A test makes sure no two cases of a set get the same tip.
+
+## Learn tab: how it works
+- `lib/data/learning_path.dart`: the four steps and their groups. `lib/data/progress.dart`: status, chosen alg and own algs per case, saved after every change (new file first, then rename). Each case has a `changed` time, for merging in stage 8. A damaged file is renamed and kept; a file from a newer version is left alone.
+- Pages: `learn_screen.dart` (next case, steps) > `step_screen.dart` (cases in groups, selecting) > `case_screen.dart` (tip, status, algs, editor).
+- Open inner pages with `pushPage` and put controls that must stay in view in `PageColumn.bottom`, so messages (`showNote`) float above them. Anything that changes many cases or deletes something gets an Undo.
+- The move-by-move player is part of stage 6 ("After each case").
 
 ## Design rules
 - Idea: the interface is the dark mat, the cube is the only coloured thing on it. `test/ui/theme_test.dart` fails if an interface colour gets bright, text gets smaller than 13 or contrast gets too low.
@@ -34,7 +42,7 @@ A new session should read this file first, then continue at the first unchecked 
 - Status is told by shape plus a word, not colour: New = empty ring, Learning = half-filled, Learned = tick.
 - One left-aligned column, 720 wide at most; reading text 480. Tabs at the side from 600 px, at the bottom below that. Targets 48 px or more. No decorative motion, no small labels above headings, no cards inside cards.
 - Inner pages open inside the tab (the tabs stay visible) using `PageColumn`, which adds the back button.
-- Keyboard: Ctrl/Cmd + 1 to 4 switch tabs; plain digits stay free for Recognition mode. `lib/ui/shell.dart` skips pages without controls when pressing Tab (`ExcludeFocusTraversal`): when a tab is built, include it there.
+- Keyboard: Ctrl/Cmd + 1 to 4 switch tabs; plain digits stay free for Recognition mode. Tabs remember the page you were on; choosing the open tab again goes back to its first page. `lib/ui/shell.dart` skips pages without controls when pressing Tab (`ExcludeFocusTraversal`): when a tab is built, include it there.
 - Screenshots: copy the project to a temp folder, `flutter create --platforms=web .`, `flutter build web --no-web-resources-cdn`, then Playwright at 1280x800 and 390x844. No `web/` folder in the repo.
 
 ## Stages
@@ -42,7 +50,7 @@ A new session should read this file first, then continue at the first unchecked 
 - [x] 2. Simulator + tests (lib/core/cube, test/core). CI workflow added early (analyze + test on every push)
 - [x] 3. Alg data + checks (assets/algs.json, lib/data, test/data)
 - [x] 4. Design system + app shell (lib/ui). The check result and broken algs are under Settings > Algorithm check. Wait for the user's OK on the look before stage 5
-- [ ] 5. Learn tab (also: F2L picture, 2-look sets, tips)
+- [x] 5. Learn tab (also: F2L picture, 2-look sets, tips). Wait for the user's OK before stage 6
 - [ ] 6. Practice modes
 - [ ] 7. Stats
 - [ ] 8. Settings + sync

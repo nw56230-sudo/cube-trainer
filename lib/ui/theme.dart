@@ -151,9 +151,26 @@ ThemeData darkTheme() {
         side: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.focused)
               ? const BorderSide(color: _text, width: 2)
-              : const BorderSide(color: _border),
+              : BorderSide(
+                  color: states.contains(WidgetState.disabled)
+                      ? _line
+                      : _border,
+                ),
         ),
-        foregroundColor: const WidgetStatePropertyAll(_text),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled) ? _border : _text,
+        ),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(Size(64, 52)),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: Gap.s),
+        ),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
       ),
     ),
     cardTheme: CardThemeData(
@@ -188,6 +205,31 @@ ThemeData darkTheme() {
             ? small.copyWith(fontWeight: FontWeight.w600)
             : small.copyWith(color: _textQuiet),
       ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: _selected,
+      contentTextStyle: body,
+      actionTextColor: _accent,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: const BorderSide(color: _border),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: _border),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: _border),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: _text, width: 2),
+      ),
+      labelStyle: body.copyWith(color: _textQuiet),
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(
       color: _accent,

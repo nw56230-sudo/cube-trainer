@@ -1,46 +1,11 @@
-import 'dart:io';
-
-import 'package:cube_trainer/data/alg_library.dart';
-import 'package:cube_trainer/ui/shell.dart';
-import 'package:cube_trainer/ui/theme.dart';
+import 'package:cube_trainer/data/progress.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers.dart';
+
 const tabs = ['Learn', 'Practice', 'Stats', 'Settings'];
-
-final library = AlgLibrary.parse(File('assets/algs.json').readAsStringSync());
-
-Future<void> openShell(WidgetTester tester, Size size) async {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-  await tester.pumpWidget(
-    MaterialApp(
-      theme: darkTheme(),
-      home: AppShell(library: library),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
-
-/// The big title of the page that is open.
-String openPage(WidgetTester tester) =>
-    tester.widget<Text>(find.byKey(const ValueKey('page title'))).data!;
-
-/// The first text inside whatever has the keyboard focus, if it is a control.
-String focusedText() {
-  final node = FocusManager.instance.primaryFocus!;
-  if (node is FocusScopeNode || node.skipTraversal) return '';
-  String? text;
-  void visit(Element e) {
-    if (e.widget case Text(:final data?)) text ??= data;
-    e.visitChildren(visit);
-  }
-
-  node.context!.visitChildElements(visit);
-  return text ?? '';
-}
 
 void main() {
   for (final (name, size, bar) in [
@@ -98,7 +63,7 @@ void main() {
     await openShell(tester, const Size(1280, 720));
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    expect(find.text('119 of 119 cases ready, 2 broken algs'), findsOneWidget);
+    expect(find.text('124 of 124 cases ready, 2 broken algs'), findsOneWidget);
     await tester.tap(find.text('Algorithm check'));
     await tester.pumpAndSettle();
     expect(find.text('Broken algs (2)'), findsOneWidget);
@@ -170,7 +135,7 @@ void main() {
     // Shortcuts still work after the page that had the focus is gone.
     for (final (key, tab) in [
       (LogicalKeyboardKey.digit2, 'Practice'),
-      (LogicalKeyboardKey.digit4, 'Settings'),
+      (LogicalKeyboardKey.digit4, 'Algorithm check'), // as you left it
       (LogicalKeyboardKey.digit1, 'Learn'),
     ]) {
       await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -210,7 +175,9 @@ void main() {
 
   testWidgets('reading text stays narrow on a wide window', (tester) async {
     await openShell(tester, const Size(1600, 900));
-    final text = find.textContaining('Every PLL, OLL and F2L case');
+    await tester.tap(find.text('Stats'));
+    await tester.pumpAndSettle();
+    final text = find.textContaining('Your times, your streak');
     expect(tester.getSize(text).width, lessThanOrEqualTo(480));
   });
 
@@ -228,6 +195,37 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: tab);
       expect(openPage(tester), tab);
+    }
+  });
+
+  testWidgets('a tab stays where you left it, and its button goes back', (
+    tester,
+  ) async {
+    await openShell(tester, const Size(1280, 720));
+    await tester.tap(find.text('Full PLL'));
+    await tester.pumpAndSettle();
+    expect(openPage(tester), 'Full PLL');
+    await tester.tap(find.text('Stats'));
+    await tester.pumpAndSettle();
+    expect(openPage(tester), 'Stats');
+    await tester.tap(find.text('Learn'));
+    await tester.pumpAndSettle();
+    expect(openPage(tester), 'Full PLL');
+    await tester.tap(find.text('Learn'));
+    await tester.pumpAndSettle();
+    expect(openPage(tester), 'Learn');
+  });
+
+  testWidgets('a problem with saving is shown on every tab', (tester) async {
+    await openShell(
+      tester,
+      const Size(360, 640),
+      progress: Progress("Your progress can't be saved: disk full."),
+    );
+    for (final tab in tabs) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('disk full'), findsOneWidget);
     }
   });
 }

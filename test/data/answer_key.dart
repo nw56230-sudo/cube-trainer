@@ -139,3 +139,20 @@ const f2lKey = {
   'Both in slot 4': ('DFR', 'F', 'FR', 'R'),
   'Both in slot 5': ('DFR', 'D', 'FR', 'R'),
 };
+
+/// The first looks of 2-look OLL and PLL, from what their names mean: which
+/// edges are already right, and which corners trade places.
+const ollEdgesKey = {'Dot Shape': '', 'L-Shape': 'UF UR', 'I-Shape': 'UB UF'};
+const pllCornersKey = {'Headlights': 'UBL<>UFL', 'Diagonal': 'UFL<>UBR'};
+
+/// J Perm's names for the corner cases of 2-look OLL, each with the alg next to
+/// that name on jperm.net/algs/2look/oll.
+const nicknameKey = {
+  'H': "R U R' U R U' R' U R U2 R'",
+  'Pi': "R U2 (R2 U' R2 U' R2) U2 R",
+  'U': "R2 D R' U2 R D' R' U2 R'",
+  'T': "r U R' U' r' F R F'",
+  'L': "F R' F' r U R U' r'",
+  'Antisune': "R U2 R' U' R U' R'",
+  'Sune': "R U R' U R U2 R'",
+};

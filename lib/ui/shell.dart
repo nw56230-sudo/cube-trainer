@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/cube/cube.dart';
 import '../data/alg_library.dart';
+import '../data/progress.dart';
 import 'alg_check_screen.dart';
 import 'case_picture.dart';
 import 'components.dart';
+import 'learn_screen.dart';
 import 'theme.dart';
 
 enum _Tab {
@@ -24,9 +26,10 @@ enum _Tab {
 /// The frame around every screen: four tabs, at the side of a wide window and
 /// at the bottom of a narrow one. Ctrl (or Cmd) with 1 to 4 switches tabs.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.library});
+  const AppShell({super.key, required this.library, required this.progress});
 
   final AlgLibrary library;
+  final Progress progress;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -35,7 +38,20 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   var _tab = _Tab.learn;
 
-  void _open(int index) => setState(() => _tab = _Tab.values[index]);
+  /// The tabs opened so far. Each keeps its pages, so you come back to where
+  /// you were.
+  final _pages = <_Tab, GlobalKey<NavigatorState>>{_Tab.learn: GlobalKey()};
+
+  void _open(int index) {
+    final tab = _Tab.values[index];
+    if (tab == _tab) {
+      _pages[tab]?.currentState?.popUntil((page) => page.isFirst);
+    }
+    setState(() {
+      _tab = tab;
+      _pages.putIfAbsent(tab, GlobalKey.new);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -97,18 +113,19 @@ class _AppShellState extends State<AppShell> {
                       // the tabs can still be found.
                       child: Semantics(
                         container: true,
-                        // Inner pages open in here, so the tabs stay in place.
-                        child: ExcludeFocusTraversal(
-                          // The other pages have nothing to click yet.
-                          excluding: _tab != _Tab.settings,
-                          child: Navigator(
-                            key: ValueKey(_tab),
-                            // Opening a tab leaves the keyboard focus on the tabs.
-                            onGenerateRoute: (_) => MaterialPageRoute<void>(
-                              requestFocus: false,
-                              builder: (_) => _page(),
+                        child: Column(
+                          children: [
+                            _Problem(widget.progress),
+                            Expanded(
+                              child: IndexedStack(
+                                index: _tab.index,
+                                sizing: StackFit.expand,
+                                children: [
+                                  for (final t in _Tab.values) _area(t),
+                                ],
+                              ),
                             ),
-                          ),
+                          ],
                         ),
                       ),
                     ),
@@ -141,25 +158,44 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  /// Learn, Practice and Stats only say what is coming; they are built next.
-  Widget _page() => switch (_tab) {
-    _Tab.learn => _NotBuiltYet(
-      title: _tab.label,
-      cube: _firstOf(AlgSet.pll),
-      text:
-          'Every PLL, OLL and F2L case goes here, with its picture, its algs '
-          'and a tip for spotting it.',
+  /// The pages of [tab]. Inner pages open in here too, so the tabs stay in
+  /// place.
+  Widget _area(_Tab tab) {
+    final key = _pages[tab];
+    if (key == null) return const SizedBox();
+    return ExcludeFocus(
+      excluding: tab != _tab,
+      child: ExcludeFocusTraversal(
+        // These have nothing to click yet.
+        excluding: tab == _Tab.practice || tab == _Tab.stats,
+        child: Navigator(
+          key: key,
+          // Opening a tab leaves the keyboard focus on the tabs.
+          onGenerateRoute: (_) => MaterialPageRoute<void>(
+            requestFocus: false,
+            builder: (_) => ScaffoldMessenger(child: _page(tab)),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Practice and Stats only say what is coming; they are built next.
+  Widget _page(_Tab tab) => switch (tab) {
+    _Tab.learn => LearnScreen(
+      library: widget.library,
+      progress: widget.progress,
     ),
     _Tab.practice => _NotBuiltYet(
-      title: _tab.label,
+      title: tab.label,
       cube: _firstOf(AlgSet.oll),
-      onlyTop: true,
+      set: AlgSet.oll,
       text:
           'Short drills of about five minutes go here. Space starts the '
           'timer, any key stops it.',
     ),
     _Tab.stats => _NotBuiltYet(
-      title: _tab.label,
+      title: tab.label,
       cube: CubeState.solved(),
       text: 'Your times, your streak and your five weakest cases go here.',
     ),
@@ -171,18 +207,52 @@ class _AppShellState extends State<AppShell> {
       CubeState.solved();
 }
 
+/// Says what is wrong with loading or saving progress, on every page.
+class _Problem extends StatelessWidget {
+  const _Problem(this.progress);
+
+  final Progress progress;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: progress,
+    builder: (context, _) {
+      final problem = progress.problem;
+      if (problem == null) return const SizedBox();
+      final colors = Theme.of(context).colorScheme;
+      return Semantics(
+        container: true,
+        liveRegion: true,
+        child: ColoredBox(
+          color: colors.surfaceContainerLow,
+          child: Padding(
+            padding: const EdgeInsets.all(Gap.m),
+            child: Row(
+              spacing: 12,
+              children: [
+                Icon(Icons.error_outline, color: colors.error),
+                Expanded(child: Text(problem)),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
 class _NotBuiltYet extends StatelessWidget {
   const _NotBuiltYet({
     required this.title,
     required this.cube,
     required this.text,
-    this.onlyTop = false,
+    this.set = AlgSet.pll,
   });
 
   final String title;
   final CubeState cube;
   final String text;
-  final bool onlyTop;
+  final AlgSet set;
 
   @override
   Widget build(BuildContext context) => PageColumn(
@@ -191,12 +261,7 @@ class _NotBuiltYet extends StatelessWidget {
       const SizedBox(height: Gap.m),
       Align(
         alignment: Alignment.centerLeft,
-        child: CasePicture(
-          cube,
-          label: 'A cube from above',
-          size: 168,
-          onlyTop: onlyTop,
-        ),
+        child: CasePicture(set, cube, label: 'A cube from above', size: 168),
       ),
       const SizedBox(height: Gap.l),
       ReadingText(text),
@@ -227,11 +292,7 @@ class _Settings extends StatelessWidget {
               'alg${broken == 1 ? '' : 's'}',
             ),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => AlgCheckScreen(library: library),
-              ),
-            ),
+            onTap: () => pushPage(context, AlgCheckScreen(library: library)),
           ),
         ),
       ],

@@ -34,14 +34,8 @@ class CubeState {
   ///
   /// An alg that starts with a rotation (`y ...`, `x ...`) still gives the
   /// case exactly where a solver would see it before picking up the cube.
-  factory CubeState.solvedBy(Algorithm alg) {
-    final c = CubeState.solved().apply(alg.inverse);
-    final home = Uint8List(6);
-    for (final f in Face.values) {
-      home[c._s[f.centre]] = f.index;
-    }
-    return CubeState._(Uint8List.fromList([for (final s in c._s) home[s]]));
-  }
+  factory CubeState.solvedBy(Algorithm alg) =>
+      CubeState.solved().apply(alg.inverse).recoloured;
 
   final Uint8List _s;
 
@@ -94,6 +88,16 @@ class CubeState {
       if (c._centresHome) return c;
     }
     throw StateError('Centres are not a valid rotation: ${toFacelets()}');
+  }
+
+  /// This cube, not turned, but with its colours renamed so that every centre
+  /// is home: the same case, held from this side.
+  CubeState get recoloured {
+    final home = Uint8List(6);
+    for (final f in Face.values) {
+      home[_s[f.centre]] = f.index;
+    }
+    return CubeState._(Uint8List.fromList([for (final s in _s) home[s]]));
   }
 
   /// True if every face is one colour, ignoring whole-cube rotation.
@@ -156,6 +160,19 @@ class CubeState {
     }
     return true;
   }
+
+  /// The four top edges show the U colour (the top cross).
+  bool get topEdgesOriented {
+    final n = normalized;
+    return [1, 3, 5, 7].every((i) => n._s[Face.u.offset + i] == Face.u.index);
+  }
+
+  /// The four top corners fit each other, whatever the edges do.
+  bool get topCornersSolvedUpToAuf => _anyAuf(
+    (c) => stickerSpots.every(
+      (s) => !s.isCorner || s.position.$2 != 1 || c._s[s.index] == s.face.index,
+    ),
+  );
 
   /// F2L solved and the last layer solved up to an AUF (PLL is done).
   bool get f2lAndLastLayerSolvedUpToAuf => f2lSolved && isSolvedUpToAuf;
