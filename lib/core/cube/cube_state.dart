@@ -22,8 +22,9 @@ class CubeState {
     final s = Uint8List(54);
     for (var i = 0; i < 54; i++) {
       final f = Face.values.indexWhere((f) => f.letter == facelets[i]);
-      if (f < 0)
+      if (f < 0) {
         throw FormatException("Bad facelet '${facelets[i]}'", facelets, i);
+      }
       s[i] = f;
     }
     return CubeState._(s);
