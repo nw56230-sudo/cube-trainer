@@ -9,6 +9,7 @@ A new session should read this file first, then continue at the first unchecked 
 - Packages (checked with Context7): flutter_riverpod, file_picker, path_provider, path, crypto. No custom cube images: all drawn by the simulator via CustomPainter.
 - Design (user, 2026-12-17; replaces the older "expressive, indigo" direction): dark theme first, calm and minimal (ADHD-friendly), cube sticker colours are the only bright colours. Details under "Design rules". The light theme from the original prompt comes after the dark look is approved.
 - Keep the one-handed algs as alternates, labelled (user).
+- Spell it "Practice" everywhere in the app (user), also where the prompt below says "Practise".
 - Default progress file: Linux /mnt/media/CubeTrainer/progress.json (sda2, NTFS, approved). Windows: ask on first launch, remember.
 - Playwright MCP failed to connect; use Playwright via npx on a test-only `flutter build web` (never shipped).
 - Flutter is not on PATH in non-interactive shells: use `export PATH="$HOME/dev/flutter/bin:$PATH"`.
@@ -42,7 +43,7 @@ A new session should read this file first, then continue at the first unchecked 
 - [x] 3. Alg data + checks (assets/algs.json, lib/data, test/data)
 - [x] 4. Design system + app shell (lib/ui). The check result and broken algs are under Settings > Algorithm check. Wait for the user's OK on the look before stage 5
 - [ ] 5. Learn tab (also: F2L picture, 2-look sets, tips)
-- [ ] 6. Practise modes
+- [ ] 6. Practice modes
 - [ ] 7. Stats
 - [ ] 8. Settings + sync
 - [ ] 9. Packaging

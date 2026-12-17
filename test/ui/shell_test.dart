@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-const tabs = ['Learn', 'Practise', 'Stats', 'Settings'];
+const tabs = ['Learn', 'Practice', 'Stats', 'Settings'];
 
 final library = AlgLibrary.parse(File('assets/algs.json').readAsStringSync());
 
@@ -169,7 +169,7 @@ void main() {
     expect(openPage(tester), 'Algorithm check');
     // Shortcuts still work after the page that had the focus is gone.
     for (final (key, tab) in [
-      (LogicalKeyboardKey.digit2, 'Practise'),
+      (LogicalKeyboardKey.digit2, 'Practice'),
       (LogicalKeyboardKey.digit4, 'Settings'),
       (LogicalKeyboardKey.digit1, 'Learn'),
     ]) {

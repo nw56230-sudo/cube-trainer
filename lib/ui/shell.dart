@@ -10,7 +10,7 @@ import 'theme.dart';
 
 enum _Tab {
   learn('Learn', Icons.school_outlined, Icons.school),
-  practise('Practise', Icons.timer_outlined, Icons.timer),
+  practice('Practice', Icons.timer_outlined, Icons.timer),
   stats('Stats', Icons.bar_chart_outlined, Icons.bar_chart),
   settings('Settings', Icons.settings_outlined, Icons.settings);
 
@@ -141,7 +141,7 @@ class _AppShellState extends State<AppShell> {
     );
   }
 
-  /// Learn, Practise and Stats only say what is coming; they are built next.
+  /// Learn, Practice and Stats only say what is coming; they are built next.
   Widget _page() => switch (_tab) {
     _Tab.learn => _NotBuiltYet(
       title: _tab.label,
@@ -150,7 +150,7 @@ class _AppShellState extends State<AppShell> {
           'Every PLL, OLL and F2L case goes here, with its picture, its algs '
           'and a tip for spotting it.',
     ),
-    _Tab.practise => _NotBuiltYet(
+    _Tab.practice => _NotBuiltYet(
       title: _tab.label,
       cube: _firstOf(AlgSet.oll),
       onlyTop: true,
