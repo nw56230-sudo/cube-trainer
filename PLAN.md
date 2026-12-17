@@ -14,7 +14,7 @@ A new session should read this file first, then continue at the first unchecked 
 
 ## Stages
 - [x] 1. Scaffold + repo
-- [ ] 2. Simulator + tests
+- [x] 2. Simulator + tests (lib/core/cube, test/core). CI workflow added early (analyze + test on every push)
 - [ ] 3. Alg data + checks
 - [ ] 4. Design system + app shell
 - [ ] 5. Learn tab
