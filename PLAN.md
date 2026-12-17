@@ -13,7 +13,7 @@ A new session should read this file first, then continue at the first unchecked 
 - Flutter is not on PATH in non-interactive shells: use `export PATH="$HOME/dev/flutter/bin:$PATH"`.
 
 ## Stages
-- [ ] 1. Scaffold + repo (in progress)
+- [x] 1. Scaffold + repo
 - [ ] 2. Simulator + tests
 - [ ] 3. Alg data + checks
 - [ ] 4. Design system + app shell
